@@ -4,7 +4,13 @@
   {% set part = sections[idx] if sections|length > idx else none %}
   {% if part %}
   <a class="character-tile" href="#topic-{{ idx }}" aria-label="{{ label }}の詳細を読む">
-    <span class="topic-art art-{{ key }}" aria-hidden="true"></span>
+    <svg class="topic-symbol art-{{ key }}" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      {% if key == 'mind' %}<path d="M11 22c0-4-5-5-5-10a10 10 0 0 1 20 0c0 5-5 6-5 10ZM12 26h8m-6 4h4m-2-8v-8l-4-3m4 3 4-3"/>
+      {% elif key == 'gift' %}<path d="M2 12 9 4h14l7 8-14 16ZM2 12h28M9 4l7 24 7-24M11 12l5-8 5 8"/>
+      {% elif key == 'love' %}<path d="M16 28C11 24 2 17 2 11a7.5 7.5 0 0 1 14-3 7.5 7.5 0 0 1 14 3c0 6-9 13-14 17Z" fill="#ffedf6"/>
+      {% else %}<rect x="2" y="9" width="28" height="18" rx="4"/><path d="M10 9V6q0-2 2-2h8q2 0 2 2v3M2 15q14 6 28 0M16 16v5"/>
+      {% endif %}
+    </svg>
     <span class="topic-name">{{ label }}</span>
     <span class="topic-line">{{ part.key_points[0] if part.key_points else part.title }}</span>
     <span class="topic-more">詳しく読む  ›</span>

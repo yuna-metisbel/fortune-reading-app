@@ -1,0 +1,8 @@
+{% set last = sections[-1] %}
+{% if last.key_points %}
+<aside class="type-advice">
+  <h3>{{ 'あなたへのアドバイス' if '付き合い方' in last.title or 'アドバイス' in last.title else 'あなたへのメッセージ' }}</h3>
+  <strong>{{ last.key_points[0] }}</strong>
+  {% if last.key_points|length > 1 %}<p>{{ last.key_points[1]|replace('**','') }}</p>{% endif %}
+</aside>
+{% endif %}

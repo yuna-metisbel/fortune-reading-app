@@ -190,6 +190,52 @@ async def _get_or_create_profile(
 # POST /api/readings/personal/stream
 # ---------------------------------------------------------------------------
 
+# Only curated visual descriptions go to the image provider.
+_ARCHETYPES = {
+    "listener": ("気配り 翻訳 家族 調和 共感 聞き 寄り添 優し 気持ち 支え 心 配慮 癒", "empathetic listener holding a glowing heart-shaped letter"),
+    "thinker": ("分析 思考 判断 論理 観察 設計 整理 計画 戦略 洞察 慎重 冷静", "thoughtful strategist drawing a constellation map with a silver compass"),
+    "artist": ("表現 想像 創造 創作 直感 感性 アイデア 発想 独創 自由 夢 芸術", "creative dreamer painting a trail of stars with a brush"),
+    "explorer": ("行動 開拓 挑戦 決断 冒険 実行 前進 先駆 探求 探究 導く 情熱", "confident pioneer looking into the distance with a telescope"),
+}
+
+
+def _archetype(content: str) -> str:
+    name = re.search(r"^\*\*(.+?)\*\*", content, re.M)
+    title = name.group(1) if name else ""
+    def score(key):
+        return sum(8 * (word in title) + (word in content[:600])
+                   for word in _ARCHETYPES[key][0].split())
+    return max(_ARCHETYPES, key=score)
+
+
+_portrait_tasks = set()
+
+
+async def _save_portrait(reading_id: int, content: str):
+    from hashlib import sha256
+    variant = sha256(content.encode()).digest()
+    accent = ("violet", "pearl pink", "periwinkle", "silver blue")[variant[0] % 4]
+    motif = ("crescent", "lily", "butterfly", "prism")[variant[1] % 4]
+    description = f"{_ARCHETYPES[_archetype(content)][1]}, {accent} accents, small {motif} ornament"
+    url = await generate_reading_image(nickname="", portrait=description)
+    if url:
+        async with async_session() as session:
+            row = await session.get(Reading, reading_id)
+            if row:
+                row.image_url = url
+                await session.commit()
+
+
+@router.get("/api/readings/{reading_id}/portrait")
+async def get_portrait(reading_id: int, db: AsyncSession = Depends(get_db),
+                       user: User = Depends(get_browser_user)):
+    row = await db.get(Reading, reading_id)
+    if not row or row.user_id != user.id:
+        raise HTTPException(status_code=404)
+    url = row.image_url or ""
+    return JSONResponse({"url": url if "/portrait-" in url else ""}, headers={"Cache-Control": "no-store"})
+
+
 @router.post("/api/readings/personal/stream")
 async def personal_stream(
     body: PersonalReadingRequest,
@@ -237,20 +283,6 @@ async def personal_stream(
     await db.refresh(reading)
     reading_id = reading.id
 
-    async def _generate_bg_image(rid: int, nick: str):
-        try:
-            url = await generate_reading_image(nickname=nick)
-            if url:
-                async with async_session() as save_db:
-                    r = await save_db.get(Reading, rid)
-                    if r:
-                        r.image_url = url
-                        await save_db.commit()
-        except Exception:
-            pass
-
-    bg_task = asyncio.create_task(_generate_bg_image(reading_id, body.nickname))
-
     async def event_stream() -> AsyncIterator[str]:
         chunks: list[str] = []
         try:
@@ -270,10 +302,9 @@ async def personal_stream(
             r.content = content
             await save_db.commit()
 
-        try:
-            await asyncio.wait_for(asyncio.shield(bg_task), timeout=5.0)
-        except (asyncio.TimeoutError, Exception):
-            pass
+        task = asyncio.create_task(_save_portrait(reading_id, content))
+        _portrait_tasks.add(task)
+        task.add_done_callback(_portrait_tasks.discard)
 
         asyncio.create_task(_generate_type_badge(reading_id))
         yield f"event: done\ndata: {reading_id}\n\n"
@@ -683,6 +714,7 @@ async def reading_result(
             "request": request,
             "reading": reading,
             "sections": sections,
+            "archetype": _archetype(reading.content or ""),
             "monthly_data": monthly_data,
             "is_compat": is_compat,
             "cognitive_profile": cognitive_profile,

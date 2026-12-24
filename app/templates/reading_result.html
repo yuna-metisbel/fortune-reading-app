@@ -13,7 +13,7 @@
 {% block content %}
 <!-- ===== POSTER ===== -->
 <div class="poster {% if is_compat %}poster--compat{% endif %}" id="poster-capture">
-  {% if reading.image_url %}
+  {% if reading.image_url and "/portrait-" not in reading.image_url %}
   <div class="poster-dalle" style="background-image:url('{{ reading.image_url }}')"></div>
   {% endif %}
   <div class="poster-content">
@@ -60,16 +60,7 @@
       <div class="poster-name">{{ (reading.profile.nickname if reading.profile else 'あなた') | upper }}</div>
       <div class="poster-date">{{ reading.profile.birth_date.strftime('%Y.%m.%d') if reading.profile and reading.profile.birth_date else '' }}</div>
     </div>
-    <div class="tarot-mandala">
-      <svg viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="90" stroke="rgba(216,180,254,.12)" stroke-width=".5"/>
-        <circle cx="100" cy="100" r="70" stroke="rgba(192,132,252,.1)" stroke-width=".5"/>
-        <circle cx="100" cy="100" r="50" stroke="rgba(167,139,250,.18)" stroke-width="1"/>
-        <circle cx="100" cy="100" r="30" stroke="rgba(216,180,254,.22)" stroke-width="1"/>
-        <polygon points="100,15 110,80 160,40 115,90 185,100 115,110 160,160 110,120 100,185 90,120 40,160 85,110 15,100 85,90 40,40 90,80" stroke="rgba(216,180,254,.12)" stroke-width=".8" fill="none"/>
-      </svg>
-      <div class="tarot-center">◑</div>
-    </div>
+    {% include "type_portrait.html" %}
     {% if sections %}
     {% set s0 = sections[0] if sections|length > 0 else none %}
     <div class="title-glass">
@@ -77,15 +68,7 @@
     </div>
     <div class="divider" style="margin:0 auto 24px;"><span class="divider-stars">✧ ✦ ✧</span></div>
     {% include "character_cards.html" %}
-    {% set last = sections[-1] %}
-    <div class="poster-message sparkle-message">
-      <p class="poster-message-text">{% if last and last.key_points %}{{ last.key_points[0] | replace('「','') | replace('」','') }}{% endif %}</p>
-    </div>
-    {% if reading.type_badge %}
-    <div class="type-badge-wrap">
-      <div class="type-badge">{{ reading.type_badge }}</div>
-    </div>
-    {% endif %}
+    {% include "type_advice.html" %}
     {% endif %}
   {% endif %}
 

@@ -9,15 +9,16 @@
  {'title':'疲れやすい場面','key_points':['みんなの希望を優先する時'],'body':'食事の場所を選ぶとき、全員の好みを考えて自分の希望を最後に回しがち。お店を探す前に、自分が食べたいものも候補に入れてみて。'},
  {'title':'仕事','key_points':['話をまとめて動かす'],'body':'会議で案がいくつも出たら、共通点を見つけて「まずこの二つから試そう」と整理します。人の意見を聞きながら、次の行動を決める役割で力を発揮します。'},
  {'title':'恋愛','key_points':['小さな約束で安心する'],'body':'「また会おう」より「金曜に予定を確認するね」のほうが安心しやすいタイプ。好きな人には、前に話した好みを覚えておくことで愛情を伝えます。'},
- {'title':'自分との付き合い方','key_points':['自分の希望を先にひとつ'],'body':'次に「どっちでもいいよ」と言いそうになったら、「私はこっちが好き」とひと言添えてみて。相手にもあなたの好みが伝わります。'}
+ {'title':'自分との付き合い方','key_points':['自分の希望も伝えてみよう','食事に誘われたら「何でもいいよ」の代わりに「今日は和食がいいな」とひと言。'],'body':'次に「どっちでもいいよ」と言いそうになったら、「私はこっちが好き」とひと言添えてみて。相手にもあなたの好みが伝わります。'}
 ] %}
 <div class="poster character-poster">
   <div class="poster-content">
     <span class="sample-badge">性格鑑定のサンプル</span>
+    {% include "type_portrait.html" %}
     <h1 class="poster-title">{{ sections[0].key_points[0] }}</h1>
     <p class="character-lead">言葉になる前の気持ちをすくい取る人</p>
     {% include "character_cards.html" %}
-    <div class="poster-message">{{ sections[-1].key_points[0] }}</div>
+    {% include "type_advice.html" %}
   </div>
 </div>
 <h2 class="detail-header">性格を読み解く7つの視点</h2>

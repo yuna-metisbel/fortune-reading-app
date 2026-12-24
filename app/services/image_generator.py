@@ -22,6 +22,7 @@ async def generate_reading_image(
     nickname: str,
     soul_theme: str = "",
     keywords: list[str] | None = None,
+    *, portrait: str = "",
 ) -> str | None:
     """DALL-E 3 でスピリチュアル鑑定ポスター画像を生成する。
 
@@ -61,18 +62,27 @@ async def generate_reading_image(
         "- High detail illustration quality, suitable for Instagram story sharing"
     )
 
+    if portrait:
+        prompt = (
+            "Create a square single editorial illustration for a Japanese astrology personality type. "
+            "One fictional young adult, bust view in three-quarter pose, expressive eyes, "
+            "delicate shoujo watercolor linework, lavender and blush, crystalline highlights, "
+            "tiny star flares, gentle white vignette, pure white margins. No writing or letters. "
+            "Show this character through their gesture and a single symbolic prop: " + portrait
+        )
+
     try:
         response = await client.images.generate(
             model="gpt-image-1",
             prompt=prompt,
-            size="1024x1536",
+            size="1024x1024" if portrait else "1024x1536",
             quality="high",
             n=1,
         )
 
         image_data = response.data[0]
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-        filename = f"{uuid.uuid4()}.png"
+        filename = ("portrait-" if portrait else "") + f"{uuid.uuid4()}.png"
         filepath = IMAGES_DIR / filename
 
         if image_data.b64_json:

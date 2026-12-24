@@ -1,0 +1,28 @@
+<div class="portrait-frame">
+  <img class="type-art" alt="" src="/static/hoshizu/{{ archetype|default('listener') }}.webp">
+  {% if reading is defined %}
+  <script>
+  (function(img){
+    const original = {{ (reading.image_url or '')|tojson }};
+    function display(url){
+      const picture = new Image();
+      picture.onload = () => {img.src = url;};
+      picture.src = url;
+    }
+    if(original.includes('/portrait-')) return display(original);
+    if(original) return;
+    let attempts = 0;
+    async function check(){
+      try {
+        const res = await fetch('/api/readings/{{ reading.id }}/portrait');
+        if(res.status===404) return;
+        const result = await res.json();
+        if(result.url) return display(result.url);
+      } catch {}
+      if(++attempts < 24) setTimeout(check,5000);
+    }
+    setTimeout(check,5000);
+  })(document.currentScript.previousElementSibling);
+  </script>
+  {% endif %}
+</div>
