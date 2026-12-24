@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% set hoshizu = true %}
-{% block title %}魂のリーディング — 星図リーディング{% endblock %}
+{% block title %}わたしの性格鑑定 — 星図リーディング{% endblock %}
 
 {% block content %}
 <div class="page-header" style="padding-top:32px;">
   <img class="reading-art" src="/static/hoshizu/reading.webp" alt="">
-  <h1 class="page-title">魂のリーディング</h1>
-  <p class="page-sub">あなたの星図を読み解きます</p>
+  <h1 class="page-title">わたしの性格鑑定</h1>
+  <p class="page-sub">生年月日から考え方や強み、恋愛・仕事の傾向を読み解きます</p>
   <div class="campaign-badge">✦ 通常¥500 → 期間限定 無料</div>
 </div>
 
 
 
-<form id="reading-form" novalidate>
+<form id="reading-form">
   {% if profiles %}
   <div class="form-card">
     <div class="form-section-title">保存したプロフィール</div>
@@ -44,12 +44,13 @@
     <div class="input-group">
       <label class="input-label">生年月日</label>
       <div class="date-row">
-        <input type="text" id="birth_year" name="birth_year" class="text-input" placeholder="1995" inputmode="numeric" maxlength="4" required autocomplete="off">
-        <input type="text" id="birth_month" name="birth_month" class="text-input" placeholder="6" inputmode="numeric" maxlength="2" required autocomplete="off">
-        <input type="text" id="birth_day" name="birth_day" class="text-input" placeholder="26" inputmode="numeric" maxlength="2" required autocomplete="off">
+        <input type="text" id="birth_year" name="birth_year" class="text-input" aria-label="生年（西暦）" placeholder="年" inputmode="numeric" maxlength="4" required autocomplete="off">
+        <input type="text" id="birth_month" name="birth_month" class="text-input" aria-label="生月" placeholder="月" inputmode="numeric" maxlength="2" required autocomplete="off">
+        <input type="text" id="birth_day" name="birth_day" class="text-input" aria-label="誕生日の日" placeholder="日" inputmode="numeric" maxlength="2" required autocomplete="off">
       </div>
     </div>
 
+    <details class="optional-profile"><summary>出生時刻・出生地などを追加（任意）</summary>
     <div class="input-group">
       <label class="input-label" for="birth_hour">出生時刻 <span class="optional">任意</span></label>
       <div class="date-row" style="grid-template-columns: 1fr 1fr;">
@@ -64,7 +65,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="gender">性別</label>
+      <label class="input-label" for="gender">性別 <span class="optional">任意</span></label>
       <select id="gender" name="gender" class="select-input">
         <option value="">選択してください</option>
         <option value="女性">女性</option>
@@ -85,20 +86,13 @@
         <option value="AB">AB型</option>
       </select>
     </div>
+    </details>
   </div>
 
-  <div class="form-card">
-    <div class="form-section-title">相談テーマ</div>
-    <div class="input-group" style="margin-bottom:0">
-      <label class="input-label" for="theme">今気になっていること</label>
-      <textarea id="theme" name="theme" class="textarea-input" placeholder="恋愛、仕事、人間関係など&#10;何でも自由に書いてください" required></textarea>
-    </div>
-  </div>
-
-  <button type="submit" class="submit-btn">✦ 星図を読み解く</button>
+  <button type="submit" class="submit-btn">✦ 自分の性格を占う</button>
 </form>
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/js/reading.js?v=2"></script>
+<script src="/static/js/reading.js?v=personality1"></script>
 {% endblock %}

@@ -147,7 +147,6 @@ function initPersonalForm() {
       birth_place: form.birth_place ? form.birth_place.value.trim() || null : null,
       gender:      form.gender ? form.gender.value || null : null,
       blood_type:  form.blood_type ? form.blood_type.value || null : null,
-      theme:       form.theme.value.trim(),
     };
 
     localStorage.setItem('fortune_birth', JSON.stringify({
@@ -163,22 +162,22 @@ function initPersonalForm() {
 
       if (!resp.ok) {
         alert('エラーが発生しました。もう一度お試しください。');
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '星図を読み解く'; }
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '✦ 自分の性格を占う'; }
         return;
       }
 
-      _showStreamingView();
+      _showStreamingView(true);
       await handleStream(resp);
 
     } catch (err) {
       console.error(err);
       alert('通信エラーが発生しました。');
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '星図を読み解く'; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '✦ 自分の性格を占う'; }
     }
   });
 }
 
-function _showStreamingView() {
+function _showStreamingView(personal) {
   var container = document.querySelector('.container');
   if (!container) return;
 
@@ -206,6 +205,10 @@ function _showStreamingView() {
     '6つの占術を統合しています',
     'あなただけのメッセージを紡いでいます',
   ];
+  if (personal) {
+    phases = ['生年月日から星図を読み解いています', '考え方の特徴を整理しています', '強みが表れる場面を読み解いています', '恋愛や仕事での傾向をまとめています'];
+    document.getElementById('ritual-phase').textContent = phases[0];
+  }
   var phaseEl = document.getElementById('ritual-phase');
   var barEl = document.getElementById('ritual-bar');
   var idx = 0;

@@ -1,82 +1,33 @@
 {% extends "base.html" %}
 {% set hoshizu = true %}
-{% block title %}サンプル鑑定 — 星図リーディング{% endblock %}
-
+{% block title %}性格鑑定のサンプル｜星図リーディング{% endblock %}
 {% block content %}
-<div style="padding-top:32px;">
-  <div class="page-header">
-
-    <h1 class="page-title">サンプル鑑定</h1>
-    <p class="page-sub">実際の鑑定結果の雰囲気をご覧ください</p>
+{% set sections = [
+ {'title':'性格の輪郭','key_points':['気配りの翻訳家'],'body':'誰かが「大丈夫」と言ったとき、言葉よりも返事までの間に気づく人。相手が答えやすいように、質問をそっと言い換えるのが得意です。'},
+ {'title':'考え方','key_points':['小さな違いに気づく'],'body':'友達の「いいよ」がいつもより短い。そんなときは、予定を決める前に一度立ち止まります。気づいたことと想像したことを分けて、「別の日でも大丈夫だよ」と聞ける人です。'},
+ {'title':'強み','key_points':['気持ちを言葉にする'],'body':'「なんか嫌だった」と話す友達に、「決まったあとで知らされたのが嫌だった？」と聞き返せます。曖昧な気持ちを一緒にほどいていくのが、あなたの得意なことです。'},
+ {'title':'疲れやすい場面','key_points':['みんなの希望を優先する時'],'body':'食事の場所を選ぶとき、全員の好みを考えて自分の希望を最後に回しがち。お店を探す前に、自分が食べたいものも候補に入れてみて。'},
+ {'title':'仕事','key_points':['話をまとめて動かす'],'body':'会議で案がいくつも出たら、共通点を見つけて「まずこの二つから試そう」と整理します。人の意見を聞きながら、次の行動を決める役割で力を発揮します。'},
+ {'title':'恋愛','key_points':['小さな約束で安心する'],'body':'「また会おう」より「金曜に予定を確認するね」のほうが安心しやすいタイプ。好きな人には、前に話した好みを覚えておくことで愛情を伝えます。'},
+ {'title':'自分との付き合い方','key_points':['自分の希望を先にひとつ'],'body':'次に「どっちでもいいよ」と言いそうになったら、「私はこっちが好き」とひと言添えてみて。相手にもあなたの好みが伝わります。'}
+] %}
+<div class="poster character-poster">
+  <div class="poster-content">
+    <span class="sample-badge">性格鑑定のサンプル</span>
+    <h1 class="poster-title">{{ sections[0].key_points[0] }}</h1>
+    <p class="character-lead">言葉になる前の気持ちをすくい取る人</p>
+    {% include "character_cards.html" %}
+    <div class="poster-message">{{ sections[-1].key_points[0] }}</div>
   </div>
-
-  <div style="text-align:center; margin-bottom:32px;">
-    <span class="sample-badge">SAMPLE</span>
-  </div>
-
-  <!-- Poster-style first view -->
-  <div class="poster" style="min-height:auto; padding:40px 20px; margin:0 -20px;">
-    <div class="poster-content">
-      <div class="poster-label" style="animation:glowPulse 4s ease-in-out infinite">SOUL READING</div>
-
-      <div class="poster-meta">
-        <div class="poster-name">SAMPLE</div>
-        <div class="poster-date">1995.01.15</div>
-      </div>
-
-      <div class="tarot-mandala">
-        <svg viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="90" stroke="rgba(216,180,254,.12)" stroke-width=".5"/>
-          <circle cx="100" cy="100" r="70" stroke="rgba(192,132,252,.1)" stroke-width=".5"/>
-          <circle cx="100" cy="100" r="50" stroke="rgba(167,139,250,.18)" stroke-width="1"/>
-          <circle cx="100" cy="100" r="30" stroke="rgba(216,180,254,.22)" stroke-width="1"/>
-          <polygon points="100,15 110,80 160,40 115,90 185,100 115,110 160,160 110,120 100,185 90,120 40,160 85,110 15,100 85,90 40,40 90,80" stroke="rgba(216,180,254,.12)" stroke-width=".8" fill="none"/>
-        </svg>
-        <div class="tarot-center">◑</div>
-      </div>
-
-      <div class="title-glass">
-        <div class="poster-title">光をやさしく届ける<br>癒しの調和者</div>
-        <div class="poster-sub">数秘7 × 金星人プラス × 甲午</div>
-      </div>
-
-      <div class="divider" style="margin:0 auto 36px;"><span class="divider-stars">✧ ✦ ✧</span></div>
-
-      <div class="highlights">
-        <div class="highlight-card">
-          <div class="highlight-label">PERSONALITY</div>
-          <div class="highlight-value">繊細で感受性が強い<br>空気を読む天才</div>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-label">STRENGTH</div>
-          <div class="highlight-value">深い共感力で<br>人を癒す才能</div>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-label">LOVE</div>
-          <div class="highlight-value">一途で誠実<br>安心感を与える人</div>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-label">CAREER</div>
-          <div class="highlight-value">コツコツ積み上げる<br>持続力が武器</div>
-        </div>
-      </div>
-
-      <div class="poster-message">
-        <p>あなたの優しさは、最大の武器であり最大の盾。<br>まず自分を大切にすることから、全てが動き出す。</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA -->
-  <div class="cta-section" style="margin-top:40px;">
-    <p style="font-size:13px; color:var(--text-secondary); text-align:center; margin-bottom:24px; line-height:2.2;">
-      実際の鑑定では、さらに詳細な分析と<br>タロットメッセージをお届けします
-    </p>
-    <a href="/reading/new" class="cta-btn" style="width:100%; justify-content:center;">✦ 魂のリーディングを受ける</a>
-    <br>
-    <a href="/compatibility/new" class="cta-back" style="margin-top:16px;">◇ 相性リーディングはこちら</a>
-  </div>
-
-  <div class="footer"><div class="footer-text">✧ FORTUNE READING ✧ 2026</div></div>
 </div>
+<h2 class="detail-header">性格を読み解く7つの視点</h2>
+{% for section in sections %}
+<details class="sample-topic" id="topic-{{ loop.index0 }}" {% if loop.first %}open{% endif %}>
+  <summary>{{ section.title }}</summary>
+  <strong>{{ section.key_points[0] }}</strong>
+  <p>{{ section.body }}</p>
+</details>
+{% endfor %}
+<div class="cta-section"><a href="/reading/new" class="cta-btn">✦ 自分の性格を占う</a>
+<a href="/compatibility/new" class="cta-back">ふたりの相性を占う</a></div>
 {% endblock %}

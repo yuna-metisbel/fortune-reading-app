@@ -22,6 +22,7 @@ from app.services.image_generator import generate_reading_image
 from app.services.prompts import (
     SYSTEM_PROMPT_COMPATIBILITY,
     SYSTEM_PROMPT_PERSONAL,
+    SYSTEM_PROMPT_CHARACTER,
     build_compatibility_user_prompt,
     build_personal_user_prompt,
     get_zodiac_sign,
@@ -106,7 +107,7 @@ class PersonalReadingRequest(BaseModel):
     birth_place: str | None = None
     gender: str | None = None
     blood_type: str | None = None
-    theme: str
+    theme: str | None = None
 
 
 class CompatibilityReadingRequest(BaseModel):
@@ -227,7 +228,7 @@ async def personal_stream(
         user_id=user.id,
         type="personal",
         profile_id=profile.id,
-        theme=body.theme,
+        theme=body.theme or f"{body.nickname}の性格鑑定",
         content="",
         prompt_used=user_prompt,
     )
@@ -253,7 +254,7 @@ async def personal_stream(
     async def event_stream() -> AsyncIterator[str]:
         chunks: list[str] = []
         try:
-            async for chunk in stream_message(SYSTEM_PROMPT_PERSONAL, user_prompt):
+            async for chunk in stream_message(SYSTEM_PROMPT_PERSONAL if body.theme else SYSTEM_PROMPT_CHARACTER, user_prompt):
                 chunks.append(chunk)
                 yield f"data: {chunk.replace(chr(10), '⏎')}\n\n"
         except Exception as exc:
@@ -453,7 +454,7 @@ async def generate_paid_reading(
             shichusuimei_result=shichusuimei,
             numerology_result=numerology,
         )
-        system_prompt = SYSTEM_PROMPT_PERSONAL
+        system_prompt = SYSTEM_PROMPT_PERSONAL if body.get("theme") else SYSTEM_PROMPT_CHARACTER
     else:
         profile1 = await _get_or_create_profile(
             db, user_id=user.id,

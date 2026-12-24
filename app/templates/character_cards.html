@@ -1,0 +1,28 @@
+{% set topics = [(1,'mind','考え方'),(2,'gift','強み'),(5,'love','恋愛'),(4,'work','仕事')] %}
+<div class="character-grid">
+{% for idx, key, label in topics %}
+  {% set part = sections[idx] if sections|length > idx else none %}
+  {% if part %}
+  <a class="character-tile" href="#topic-{{ idx }}" aria-label="{{ label }}の詳細を読む">
+    <span class="topic-art art-{{ key }}" aria-hidden="true"></span>
+    <span class="topic-name">{{ label }}</span>
+    <span class="topic-line">{{ part.key_points[0] if part.key_points else part.title }}</span>
+    <span class="topic-more">詳しく読む  ›</span>
+  </a>
+  {% endif %}
+{% endfor %}
+</div>
+<script>
+document.querySelectorAll('.character-tile').forEach(function(link){
+  link.addEventListener('click',function(){
+    const target=document.getElementById(link.hash.slice(1));
+    if(!target)return;
+    if(target.tagName==='DETAILS')target.open=true;
+    else {
+      target.classList.add('open');
+      const detail=target.querySelector('.read-more-body');
+      if(detail && !detail.classList.contains('open'))target.querySelector('.read-more-toggle').click();
+    }
+  });
+});
+</script>

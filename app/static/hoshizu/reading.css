@@ -81,3 +81,35 @@ select option,.select-input option,.profile-select option {background:white;colo
   .section-content {padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){.sparkle{display:none}.container *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Personal reading and the public sample share the same illustrated index. */
+.optional-profile {border-top:1px solid var(--line);padding-top:14px}
+.optional-profile summary,.sample-topic summary {cursor:pointer;color:#634781;font-weight:700}
+.optional-profile summary {font-size:14px}
+.optional-profile[open] summary {margin-bottom:18px}
+.character-poster .poster-title {margin:18px 0 4px;font-size:clamp(23px,6vw,30px)}
+.character-lead {font-size:14px;line-height:1.8;text-wrap:balance;color:var(--text-secondary)}
+.character-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.character-tile {background:white;display:flex;align-items:center;flex-direction:column;border:1px solid #e6daef;border-radius:18px;padding:12px 8px;box-shadow:0 4px 12px #61367608}
+.character-tile:is(:hover,:focus-visible) {border-color:#9576bd;box-shadow:0 5px 18px #6136761a}
+.topic-art {width:min(90%,145px);aspect-ratio:1;display:block;background:white url('topics.webp') 0 0 /200% 200% no-repeat}
+.art-gift {background-position:100% 0}
+.art-love {background-position:0 100%}
+.art-work {background-position:100% 100%}
+.topic-name {font:600 20px/1.6 var(--serif);letter-spacing:.08em;color:#594275;margin:6px 0 3px}
+.art-love+.topic-name {color:#994e73}
+.topic-line {font:500 14px/1.65 var(--sans);text-wrap:balance;line-break:strict;color:var(--ink);margin-bottom:8px}
+.topic-more {font:700 12px/1.6 var(--sans);margin-top:auto;color:#70558e}
+.sample-topic {background:white;border:1px solid var(--card-border);border-radius:17px;padding:14px 18px;margin-bottom:10px;scroll-margin-top:12px}
+.sample-topic summary {font:600 17px/1.8 var(--serif)}
+.sample-topic strong {display:block;margin:10px 0 6px;color:#88517d}
+.sample-topic:target {border-color:#ad8eca}
+.poster:not(.poster--compat):has(.character-grid) .tarot-mandala {width:145px;margin-bottom:6px}
+@media(max-width:520px){
+ .poster:has(.character-grid) {padding:20px 9px!important}
+ .character-grid {gap:8px}
+ .character-tile {padding:9px 5px}
+ .topic-name {font-size:18px}
+ .topic-line {font-size:13px}
+ .character-lead {font-size:13px}
+}

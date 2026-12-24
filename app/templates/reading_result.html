@@ -55,7 +55,7 @@
     {% endif %}
     {% endif %}
   {% else %}
-    <div class="poster-label" style="animation:glowPulse 4s ease-in-out infinite">SOUL READING</div>
+    <div class="poster-label" style="animation:glowPulse 4s ease-in-out infinite">わたしの性格鑑定</div>
     <div class="poster-meta">
       <div class="poster-name">{{ (reading.profile.nickname if reading.profile else 'あなた') | upper }}</div>
       <div class="poster-date">{{ reading.profile.birth_date.strftime('%Y.%m.%d') if reading.profile and reading.profile.birth_date else '' }}</div>
@@ -73,25 +73,11 @@
     {% if sections %}
     {% set s0 = sections[0] if sections|length > 0 else none %}
     <div class="title-glass">
-      <div class="poster-title">{% if s0 and s0.key_points %}{{ s0.key_points[0] | replace('「','') | replace('」','') }}{% else %}あなたの魂の星図{% endif %}</div>
+      <div class="poster-title">{% if s0 and s0.key_points %}{{ s0.key_points[0] | replace('「','') | replace('」','') }}{% else %}あなたの性格{% endif %}</div>
     </div>
     <div class="divider" style="margin:0 auto 24px;"><span class="divider-stars">✧ ✦ ✧</span></div>
-    <div class="highlights">
-      {% set card_config = [
-        {'idx': 1, 'label': 'PERSONALITY'},
-        {'idx': 2, 'label': 'STRENGTH'},
-        {'idx': 5, 'label': 'LOVE'},
-        {'idx': 4, 'label': 'CAREER'}
-      ] %}
-      {% for card in card_config %}
-        {% set sec = sections[card.idx] if sections|length > card.idx else none %}
-        <div class="highlight-card">
-          <div class="highlight-label">{{ card.label }}</div>
-          <div class="highlight-value">{% if sec and sec.key_points %}{{ sec.key_points[0] | replace('「','') | replace('」','') }}{% endif %}</div>
-        </div>
-      {% endfor %}
-    </div>
-    {% set last = sections[-1] if sections else none %}
+    {% include "character_cards.html" %}
+    {% set last = sections[-1] %}
     <div class="poster-message sparkle-message">
       <p class="poster-message-text">{% if last and last.key_points %}{{ last.key_points[0] | replace('「','') | replace('」','') }}{% endif %}</p>
     </div>
@@ -153,7 +139,7 @@
   <div class="detail-grid">
   {% for section in sections %}
   {% set theme = section.theme %}
-  <div class="reading-section" data-theme="{{ theme.slug }}">
+  <div class="reading-section" id="topic-{{ loop.index0 }}" data-theme="{{ theme.slug }}">
     <button class="section-trigger" onclick="toggleSection(this)">
       <div class="section-icon-wrap" style="background:{{ theme.bg }}">
         <svg viewBox="0 0 24 24" fill="none" stroke="{{ theme.color }}" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><text x="12" y="16" text-anchor="middle" font-size="10" fill="{{ theme.color }}" stroke="none">✦</text></svg>
