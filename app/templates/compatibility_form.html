@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% set hoshizu = true %}
 {% block title %}相性リーディング — 星図リーディング{% endblock %}
 
 {% block content %}
 <div class="page-header" style="padding-top:32px;">
-  <a href="/" class="back-link">← TOP</a>
+  <img class="reading-art" src="/static/hoshizu/relationship.webp" alt="">
   <h1 class="page-title">相性リーディング</h1>
   <p class="page-sub">二人の星図を重ね合わせます</p>
   <div class="campaign-badge">✦ 通常¥500 → 期間限定 無料</div>
@@ -13,7 +14,7 @@
 
   <!-- Person 1 -->
   <div class="form-card">
-    <div class="form-section-title">PERSON 1 — あなた</div>
+    <div class="form-section-title">あなたの情報</div>
 
     {% if profiles %}
     <select id="saved-profile-p1" class="profile-select" data-target="p1">
@@ -47,7 +48,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person1_birth_hour">出生時刻 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person1_birth_hour">出生時刻 <span class="optional">任意</span></label>
       <div class="date-row" style="grid-template-columns: 1fr 1fr;">
         <input type="text" id="person1_birth_hour" name="person1_birth_hour" class="text-input" placeholder="14" inputmode="numeric" maxlength="2" autocomplete="off">
         <input type="text" id="person1_birth_minute" name="person1_birth_minute" class="text-input" placeholder="30" inputmode="numeric" maxlength="2" autocomplete="off">
@@ -55,12 +56,12 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person1_birth_place">出生地 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person1_birth_place">出生地 <span class="optional">任意</span></label>
       <input type="text" id="person1_birth_place" name="person1_birth_place" class="text-input" placeholder="東京都" autocomplete="off">
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person1_gender">性別 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person1_gender">性別 <span class="optional">任意</span></label>
       <select id="person1_gender" name="person1_gender" class="select-input">
         <option value="">選択してください</option>
         <option value="女性">女性</option>
@@ -71,7 +72,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person1_blood_type">血液型 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person1_blood_type">血液型 <span class="optional">任意</span></label>
       <select id="person1_blood_type" name="person1_blood_type" class="select-input">
         <option value="">選択してください</option>
         <option value="不明">不明</option>
@@ -85,7 +86,7 @@
 
   <!-- Person 2 -->
   <div class="form-card">
-    <div class="form-section-title">PERSON 2 — 相手</div>
+    <div class="form-section-title">お相手の情報</div>
 
     {% if profiles %}
     <select id="saved-profile-p2" class="profile-select" data-target="p2">
@@ -119,7 +120,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person2_birth_hour">出生時刻 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person2_birth_hour">出生時刻 <span class="optional">任意</span></label>
       <div class="date-row" style="grid-template-columns: 1fr 1fr;">
         <input type="text" id="person2_birth_hour" name="person2_birth_hour" class="text-input" placeholder="14" inputmode="numeric" maxlength="2" autocomplete="off">
         <input type="text" id="person2_birth_minute" name="person2_birth_minute" class="text-input" placeholder="30" inputmode="numeric" maxlength="2" autocomplete="off">
@@ -127,12 +128,12 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person2_birth_place">出生地 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person2_birth_place">出生地 <span class="optional">任意</span></label>
       <input type="text" id="person2_birth_place" name="person2_birth_place" class="text-input" placeholder="大阪府" autocomplete="off">
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person2_gender">性別 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person2_gender">性別 <span class="optional">任意</span></label>
       <select id="person2_gender" name="person2_gender" class="select-input">
         <option value="">選択してください</option>
         <option value="女性">女性</option>
@@ -143,7 +144,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="person2_blood_type">血液型 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="person2_blood_type">血液型 <span class="optional">任意</span></label>
       <select id="person2_blood_type" name="person2_blood_type" class="select-input">
         <option value="">選択してください</option>
         <option value="不明">不明</option>
@@ -157,7 +158,7 @@
 
   <!-- Relationship -->
   <div class="form-card">
-    <div class="form-section-title">RELATIONSHIP</div>
+    <div class="form-section-title">ふたりの関係</div>
 
     <div class="input-group">
       <label class="input-label" for="relationship_type">関係性</label>
@@ -174,7 +175,7 @@
     </div>
 
     <div class="input-group">
-      <label class="input-label" for="met_date">出会った時期 <span class="optional">OPTIONAL</span></label>
+      <label class="input-label" for="met_date">出会った時期 <span class="optional">任意</span></label>
       <input type="text" id="met_date" name="met_date" class="text-input" placeholder="2022年春、3年前 など" autocomplete="off">
     </div>
 

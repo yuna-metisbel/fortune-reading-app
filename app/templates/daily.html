@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set hoshizu = true %}
 {% block title %}今日の運勢 — 星図リーディング{% endblock %}
 
 {% block head %}
@@ -8,7 +9,7 @@
 
 {% block content %}
 <div class="page-header" style="padding-top:32px;">
-  <a href="/" class="back-link">← TOP</a>
+  <img class="reading-art" src="/static/hoshizu/daily.webp" alt="">
   <h1 class="page-title">今日の運勢</h1>
   <p class="page-sub">{{ today.strftime('%Y.%m.%d') }} のあなたへ</p>
   <div class="campaign-badge">✦ 通常¥300 → 期間限定 無料</div>
@@ -18,7 +19,7 @@
 <div id="input-section" {% if fortune %}style="display:none"{% endif %}>
   <form id="daily-form" novalidate>
     <div class="form-card">
-      <div class="form-section-title">BASIC INFO</div>
+      <div class="form-section-title">基本情報</div>
       <div class="input-group">
         <label class="input-label">生年月日</label>
         <div class="date-row">
@@ -39,7 +40,7 @@
         </select>
       </div>
       <div class="input-group">
-        <label class="input-label">出身地 <span class="optional">OPTIONAL</span></label>
+        <label class="input-label">出身地 <span class="optional">任意</span></label>
         <input type="text" id="d_place" class="text-input" placeholder="東京都" autocomplete="off">
       </div>
     </div>
@@ -69,7 +70,7 @@
   <div style="display:flex;gap:10px;margin-bottom:14px">
     <div class="daily-card" style="flex:1;display:flex;align-items:center;gap:10px;padding:14px">
       <div style="font-size:24px;font-weight:700;color:var(--accent-pink)">{{ hit_rate }}%</div>
-      <div><div style="font-family:var(--font-label);font-size:8px;font-weight:700;letter-spacing:2px;color:rgba(167,139,250,.5);margin-bottom:2px">HIT RATE (30 DAYS)</div><div style="font-size:10px;color:rgba(245,240,255,.5)">{{ hit_count }}/{{ hit_total }} predictions</div></div>
+      <div><div style="font-family:var(--font-label);font-size:8px;font-weight:700;letter-spacing:2px;color:var(--text-secondary);margin-bottom:2px">HIT RATE (30 DAYS)</div><div style="font-size:10px;color:var(--text-secondary)">{{ hit_count }}/{{ hit_total }} predictions</div></div>
     </div>
   </div>
   {% endif %}
@@ -88,13 +89,13 @@
 
   {% if weekly_arc %}
   <div style="margin-bottom:12px;text-align:center">
-    <div style="font-family:var(--font-label);font-size:8px;font-weight:700;letter-spacing:2px;color:rgba(167,139,250,.4);margin-bottom:6px">WEEKLY: {{ weekly_arc.theme }}</div>
+    <div style="font-family:var(--font-label);font-size:8px;font-weight:700;letter-spacing:2px;color:var(--text-secondary);margin-bottom:6px">WEEKLY: {{ weekly_arc.theme }}</div>
     {% set days = ['M','T','W','T','F','S','S'] %}
     <div style="display:flex;gap:4px;justify-content:center">
       {% for d in days %}
       <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1">
         <div style="width:7px;height:7px;border-radius:50%;{% if loop.index0 < day_index %}background:rgba(167,139,250,.5){% elif loop.index0 == day_index %}background:var(--accent-purple);box-shadow:0 0 6px rgba(167,139,250,.4){% else %}background:rgba(167,139,250,.15){% endif %}"></div>
-        <div style="font-family:var(--font-label);font-size:7px;color:rgba(167,139,250,.3)">{{ d }}</div>
+        <div style="font-family:var(--font-label);font-size:7px;color:var(--text-secondary)">{{ d }}</div>
       </div>
       {% endfor %}
     </div>
@@ -410,7 +411,7 @@ function shareDaily() {
   var el = document.getElementById('daily-capture');
   var btns = document.querySelector('.daily-actions');
   if(btns) btns.style.display='none';
-  html2canvas(el, {useCORS:true, scale:2, backgroundColor:'#352466'}).then(function(canvas){
+  html2canvas(el, {useCORS:true, scale:2, backgroundColor:'#fbfaff'}).then(function(canvas){
     var a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
     a.download = 'daily-fortune.png';

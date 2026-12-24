@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set hoshizu = true %}
 {% block title %}{{ reading.theme }} — 星図リーディング{% endblock %}
 
 {% block head %}
@@ -123,24 +124,24 @@
 
   {% if cognitive_profile %}
   <div class="cog-chart" style="margin:0 0 20px;padding:20px 18px;background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.15);border-radius:12px">
-    <div style="font-family:var(--font-label);font-size:9px;font-weight:700;letter-spacing:3px;color:rgba(167,139,250,.6);margin-bottom:14px">COGNITIVE PROFILE</div>
+    <div style="font-family:var(--font-label);font-size:9px;font-weight:700;letter-spacing:3px;color:var(--text-secondary);margin-bottom:14px">COGNITIVE PROFILE</div>
     {% if not is_compat %}
       {% for item in cognitive_profile %}
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="width:56px;font-family:var(--font-label);font-size:10px;color:rgba(216,180,254,.6);text-align:right;flex-shrink:0">{{ item.name }}</div>
+        <div style="width:56px;font-family:var(--font-label);font-size:10px;color:var(--text-secondary);text-align:right;flex-shrink:0">{{ item.name }}</div>
         <div style="flex:1;height:5px;background:rgba(167,139,250,.1);border-radius:3px;overflow:hidden"><div class="cog-bar" style="height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,#a78bfa,rgba(167,139,250,.3));transition:width 1s ease-out" data-w="{{ item.value }}%"></div></div>
-        <div style="width:24px;font-family:var(--font-label);font-size:11px;font-weight:700;color:rgba(245,240,255,.85);text-align:right">{{ item.value }}</div>
+        <div style="width:24px;font-family:var(--font-label);font-size:11px;font-weight:700;color:var(--text-secondary);text-align:right">{{ item.value }}</div>
       </div>
       {% endfor %}
     {% else %}
       {% for item in cognitive_profile %}
       <div style="margin-bottom:10px">
-        <div style="font-family:var(--font-label);font-size:9px;color:rgba(216,180,254,.5);margin-bottom:4px">{{ item.name }}</div>
+        <div style="font-family:var(--font-label);font-size:9px;color:var(--text-secondary);margin-bottom:4px">{{ item.name }}</div>
         <div style="display:flex;gap:6px;align-items:center">
           <div style="flex:1;height:4px;background:rgba(167,139,250,.1);border-radius:2px;overflow:hidden;direction:rtl"><div class="cog-bar" style="height:100%;width:0%;border-radius:2px;background:linear-gradient(270deg,#d4a0ff,rgba(212,160,255,.3));transition:width 1s ease-out" data-w="{{ item.value1 }}%"></div></div>
-          <div style="width:20px;text-align:center;font-family:var(--font-label);font-size:9px;font-weight:700;color:rgba(245,240,255,.7)">{{ item.value1 }}</div>
+          <div style="width:20px;text-align:center;font-family:var(--font-label);font-size:9px;font-weight:700;color:var(--text-secondary)">{{ item.value1 }}</div>
           <div style="width:4px;height:4px;border-radius:50%;background:rgba(216,180,254,.3)"></div>
-          <div style="width:20px;text-align:center;font-family:var(--font-label);font-size:9px;font-weight:700;color:rgba(245,240,255,.7)">{{ item.value2 }}</div>
+          <div style="width:20px;text-align:center;font-family:var(--font-label);font-size:9px;font-weight:700;color:var(--text-secondary)">{{ item.value2 }}</div>
           <div style="flex:1;height:4px;background:rgba(245,198,255,.1);border-radius:2px;overflow:hidden"><div class="cog-bar" style="height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#f5c6ff,rgba(245,198,255,.3));transition:width 1s ease-out" data-w="{{ item.value2 }}%"></div></div>
         </div>
       </div>
@@ -424,7 +425,7 @@ function renderMarkdownBody(el) {
           var next = lines[i+1].trim();
           if (!next || /^---$/.test(next) || _isTarotLine(next)) break;
           var cleaned = next.replace(/[「」『』]/g, '');
-          cardBody += '<p style="font-size:13px;line-height:2.0;color:rgba(245,240,255,.85)">'+cleaned+'</p>';
+          cardBody += '<p style="font-size:13px;line-height:2.0;color:var(--text-secondary)">'+cleaned+'</p>';
           i++;
         }
         html += '<div class="tarot-card-row" style="border-left:3px solid ' + cardColor + '30"><p class="tarot-card-name" style="color:'+cardColor+'">'+styleBold(t, cardColor)+'</p>';
@@ -567,7 +568,7 @@ function groupPersonCards() {
       groups[name].push(card);
     });
     if (order.length !== 2) return;
-    var colors = ['#d4a0ff', '#f5c6ff'];
+    var colors = ['#69508e', '#944e78'];
     var container = cards[0].parentNode;
     cards.forEach(function(c) { c.style.display = 'none'; });
     order.forEach(function(name, gi) {
@@ -600,11 +601,15 @@ function shareCard(){
   var btns=poster.querySelectorAll('button');
   btns.forEach(function(b){b.style.display='none';});
   var sp=document.querySelector('.scroll-prompt');if(sp)sp.style.display='none';
-  html2canvas(poster,{useCORS:true,scale:2,backgroundColor:'#352466',width:1080,height:1920,windowWidth:1080}).then(function(canvas){
+  html2canvas(poster,{useCORS:true,scale:2,backgroundColor:'#fbfaff'}).then(function(canvas){
     var resized=document.createElement('canvas');
     resized.width=1080;resized.height=1350;
     var ctx=resized.getContext('2d');
-    ctx.drawImage(canvas,0,0,1080,1350,0,0,1080,1350);
+    ctx.fillStyle='#fbfaff';
+    ctx.fillRect(0,0,1080,1350);
+    var scale=Math.min(1080/canvas.width,1350/canvas.height);
+    var width=canvas.width*scale, height=canvas.height*scale;
+    ctx.drawImage(canvas,(1080-width)/2,(1350-height)/2,width,height);
     var a=document.createElement('a');a.href=resized.toDataURL('image/png');a.download='fortune-share.png';a.click();
     showToast('✧ SNSカードを保存しました');
   }).catch(function(){showToast('保存に失敗しました');}).finally(function(){
@@ -624,7 +629,7 @@ function saveFullReading(){
   setTimeout(function(){
     var el = document.querySelector('.detail-section');
     if (!el) { btn.disabled=false; btn.textContent='✦ 全ての結果を保存'; return; }
-    html2canvas(el, {useCORS:true, scale:2, backgroundColor:'#352466'}).then(function(canvas){
+    html2canvas(el, {useCORS:true, scale:2, backgroundColor:'#fbfaff'}).then(function(canvas){
       var a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
       a.download = 'full-reading.png';

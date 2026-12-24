@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}星図リーディング{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,12 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     {% block head %}{% endblock %}
+    {% if hoshizu %}
+    <meta name="theme-color" content="#fbfaff">
+    <link rel="stylesheet" href="/static/hoshizu/site.css">
+    <link rel="stylesheet" href="/static/hoshizu/reading.css">
+    <script src="/static/hoshizu/site.js" defer></script>
+    {% endif %}
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
 </head>
 <body class="theme-{{ theme }}" data-theme="{{ theme }}">
@@ -42,6 +48,7 @@
       });
     })();
     </script>
+    {% if hoshizu %}{% include "star_header.html" %}{% endif %}
     <div class="container">
         {% block content %}{% endblock %}
     </div>

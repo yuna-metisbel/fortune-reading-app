@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set hoshizu = true %}
 {% block title %}今日の相性 — 星図リーディング{% endblock %}
 
 {% block head %}
@@ -8,7 +9,7 @@
 
 {% block content %}
 <div class="page-header" style="padding-top:32px;">
-  <a href="/" class="back-link">← TOP</a>
+  <img class="reading-art" src="/static/hoshizu/relationship.webp" alt="">
   <h1 class="page-title">今日の相性</h1>
   <p class="page-sub">{{ today.strftime('%Y.%m.%d') }} — 大切な人との一日</p>
   <div class="campaign-badge">✦ 通常¥300 → 期間限定 無料</div>
@@ -18,7 +19,7 @@
 <div id="input-section">
   <form id="compat-form" novalidate>
     <div class="form-card">
-      <div class="form-section-title">YOUR INFO</div>
+      <div class="form-section-title">あなたの情報</div>
       <div class="input-group">
         <label class="input-label">あなたの生年月日</label>
         <div class="date-row">
@@ -41,7 +42,7 @@
     </div>
 
     <div class="form-card">
-      <div class="form-section-title">PARTNER</div>
+      <div class="form-section-title">お相手の情報</div>
       <div class="input-group">
         <label class="input-label">相手のニックネーム</label>
         <input type="text" id="partner_nick" class="text-input" placeholder="名前やあだ名" required autocomplete="off">
@@ -298,7 +299,7 @@ function shareCompat() {
   var el = document.getElementById('compat-capture');
   var btns = document.querySelector('.daily-actions');
   if(btns) btns.style.display='none';
-  html2canvas(el,{useCORS:true,scale:2,backgroundColor:'#352466'}).then(function(canvas){
+  html2canvas(el,{useCORS:true,scale:2,backgroundColor:'#fbfaff'}).then(function(canvas){
     var a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='daily-compatibility.png';a.click();
   }).finally(function(){ if(btns) btns.style.display=''; });
 }

@@ -677,15 +677,8 @@ async def reading_result(
             theme = compat_themes[i] if i < len(compat_themes) else compat_themes[0]
             section["theme"] = theme
 
-    theme = getattr(request.state, "theme", "default")
-    tpl_name = "reading_result.html"
-    if theme in ("a", "b", "c"):
-        _themed = Path(__file__).resolve().parent.parent / "templates" / theme / "reading_result.html"
-        if _themed.exists():
-            tpl_name = f"{theme}/reading_result.html"
-
     return templates.TemplateResponse(
-        tpl_name, {
+        "reading_result.html", {
             "request": request,
             "reading": reading,
             "sections": sections,

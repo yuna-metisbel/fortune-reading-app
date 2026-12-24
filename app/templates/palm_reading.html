@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set hoshizu = true %}
 {% block title %}手相占い — 星図リーディング{% endblock %}
 
 {% block head %}
@@ -8,7 +9,7 @@
 
 {% block content %}
 <div class="page-header" style="padding-top:32px;">
-  <a href="/" class="back-link">← TOP</a>
+  <img class="reading-art" src="/static/hoshizu/reading.webp" alt="">
   <h1 class="page-title">手相占い</h1>
   <p class="page-sub">手のひらに刻まれた運命</p>
   <div class="campaign-badge">✦ 通常¥500 → 期間限定 無料</div>
@@ -248,7 +249,7 @@ function sharePalm(){
   var el = document.getElementById('palm-capture');
   var btns = document.querySelector('.daily-actions');
   if(btns) btns.style.display='none';
-  html2canvas(el,{useCORS:true,scale:2,backgroundColor:'#352466'}).then(function(canvas){
+  html2canvas(el,{useCORS:true,scale:2,backgroundColor:'#fbfaff'}).then(function(canvas){
     var a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='palm-reading.png';a.click();
   }).finally(function(){ if(btns) btns.style.display=''; });
 }
