@@ -1,131 +1,15 @@
-{% extends "base.html" %}
-{% block title %}星図リーディング{% endblock %}
-
-{% block content %}
-<div class="hero">
-  <div class="hero-mandala">
-    <svg viewBox="0 0 200 200" fill="none">
-      <circle cx="100" cy="100" r="90" stroke="rgba(216,180,254,.12)" stroke-width=".5"/>
-      <circle cx="100" cy="100" r="70" stroke="rgba(192,132,252,.1)" stroke-width=".5"/>
-      <circle cx="100" cy="100" r="50" stroke="rgba(167,139,250,.18)" stroke-width="1"/>
-      <circle cx="100" cy="100" r="30" stroke="rgba(216,180,254,.22)" stroke-width="1"/>
-      <polygon points="100,15 110,80 160,40 115,90 185,100 115,110 160,160 110,120 100,185 90,120 40,160 85,110 15,100 85,90 40,40 90,80" stroke="rgba(216,180,254,.12)" stroke-width=".8" fill="none"/>
-      <circle cx="100" cy="10" r="3" fill="rgba(216,180,254,.25)"/>
-      <circle cx="190" cy="100" r="2.5" fill="rgba(240,171,252,.2)"/>
-      <circle cx="100" cy="190" r="2.5" fill="rgba(167,139,250,.2)"/>
-      <circle cx="10" cy="100" r="3" fill="rgba(192,132,252,.25)"/>
-    </svg>
-    <div class="hero-moon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M26 5C18 5 11.5 11.5 11.5 20S18 35 26 35c2 0 4-.4 5.8-1.2C28 36 23.5 38 18.5 38 9 38 1 30 1 20S9 2 18.5 2c2.4 0 4.7.5 6.8 1.3L26 5z" stroke="rgba(216,180,254,.7)" stroke-width="1.5" fill="rgba(216,180,254,.15)"/><circle cx="16" cy="12" r="1" fill="rgba(255,255,255,.2)"/><circle cx="22" cy="18" r=".7" fill="rgba(255,255,255,.15)"/><circle cx="18" cy="25" r=".8" fill="rgba(255,255,255,.12)"/></svg></div>
-  </div>
-
-  <h1 class="hero-title">あなたの魂が描く<br>人生の星図</h1>
-  <p class="hero-sub">6つの占術体系を統合した<br>実用型スピリチュアルリーディング</p>
-
-  <div class="tags">
-    <span class="tag">西洋占星術</span>
-    <span class="tag">数秘術</span>
-    <span class="tag">九星気学</span>
-    <span class="tag">六星占術</span>
-    <span class="tag">四柱推命</span>
-    <span class="tag">タロット</span>
-    <span class="tag">人相占い</span>
-    <span class="tag">手相占い</span>
-  </div>
-</div>
-
-<div class="divider"><span class="divider-stars">✧ ✦ ✧</span></div>
-
-<div class="menu-cards">
-  <a href="/daily" class="menu-card" style="animation:fadeSlideUp .6s ease-out both;">
-    <div class="menu-icon daily"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="6" stroke="#fbbf24" stroke-width="1.5" fill="rgba(251,191,36,.15)"/><g stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"><line x1="14" y1="2" x2="14" y2="5"/><line x1="14" y1="23" x2="14" y2="26"/><line x1="2" y1="14" x2="5" y2="14"/><line x1="23" y1="14" x2="26" y2="14"/><line x1="5.5" y1="5.5" x2="7.5" y2="7.5"/><line x1="20.5" y1="20.5" x2="22.5" y2="22.5"/><line x1="5.5" y1="22.5" x2="7.5" y2="20.5"/><line x1="20.5" y1="7.5" x2="22.5" y2="5.5"/></g></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">今日の運勢</div>
-      <div class="menu-desc">毎日届くあなただけのメッセージ</div>
-    </div>
-    <span class="menu-badge" style="background:rgba(251,191,36,.15);color:#fbbf24;border-color:rgba(251,191,36,.3)">DAILY</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/daily/compatibility" class="menu-card" style="animation:fadeSlideUp .6s ease-out .05s both;">
-    <div class="menu-icon compat"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="14" r="7" stroke="#f5c6ff" stroke-width="1.5" fill="rgba(245,198,255,.1)"/><circle cx="17" cy="14" r="7" stroke="#c4b5fd" stroke-width="1.5" fill="rgba(196,181,253,.1)"/><circle cx="14" cy="14" r="1.5" fill="#f5c6ff"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">今日の相性</div>
-      <div class="menu-desc">大切な人との今日をもっと良く</div>
-    </div>
-    <span class="menu-badge" style="background:rgba(240,171,252,.15);color:#f5c6ff;border-color:rgba(240,171,252,.3)">DAILY</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/reading/new" class="menu-card" style="animation:fadeSlideUp .6s ease-out .1s both;">
-    <div class="menu-icon personal"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M18 4C12.5 4 8 8.5 8 14s4.5 10 10 10c1.5 0 3-.3 4.3-.9C19.8 24.6 16.5 26 13 26 6.4 26 1 20.6 1 14S6.4 2 13 2c1.7 0 3.4.3 4.9.9L18 4z" stroke="#d8b4fe" stroke-width="1.5" fill="rgba(216,180,254,.12)"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">魂のリーディング</div>
-      <div class="menu-desc">あなただけの星図を読み解く</div>
-    </div>
-    <span class="menu-badge">FREE</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/compatibility/new" class="menu-card" style="animation:fadeSlideUp .6s ease-out .15s both;">
-    <div class="menu-icon compat"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M8 4l1.5 3 3.5.5-2.5 2.5.5 3.5L8 12l-3 1.5.5-3.5L3 7.5l3.5-.5L8 4z" stroke="#c4b5fd" stroke-width="1.2" fill="rgba(196,181,253,.15)"/><path d="M20 12l1 2 2.5.3-1.8 1.8.4 2.5-2.1-1.1-2.1 1.1.4-2.5-1.8-1.8 2.5-.3 1-2z" stroke="#f5c6ff" stroke-width="1.2" fill="rgba(245,198,255,.15)"/><line x1="11" y1="10" x2="18" y2="14" stroke="rgba(216,180,254,.3)" stroke-width=".8" stroke-dasharray="2 2"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">相性リーディング</div>
-      <div class="menu-desc">二人の星図を重ね合わせる</div>
-    </div>
-    <span class="menu-badge">FREE</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/face-reading" class="menu-card" style="animation:fadeSlideUp .6s ease-out .2s both;">
-    <div class="menu-icon face"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="11" r="5" stroke="#d8b4fe" stroke-width="1.5" fill="rgba(216,180,254,.1)"/><path d="M6 24c0-4 3.5-7 8-7s8 3 8 7" stroke="#d8b4fe" stroke-width="1.5" fill="none"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">人相占い</div>
-      <div class="menu-desc">顔写真から性格と運勢を読み解く</div>
-    </div>
-    <span class="menu-badge" style="background:rgba(52,211,153,.15);color:#34d399;border-color:rgba(52,211,153,.3)">NEW</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/palm-reading" class="menu-card" style="animation:fadeSlideUp .6s ease-out .25s both;">
-    <div class="menu-icon palm"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4c-.5 0-1 .3-1.2.8L10.5 10H9c-1 0-1.5.5-1.5 1.5v1L5.5 17c0 1 .5 2 1.5 2h14c1 0 1.5-1 1.5-2l-2-4.5v-1c0-1-.5-1.5-1.5-1.5h-1.5l-2.3-5.2C14.9 4.3 14.5 4 14 4z" stroke="#fbbf24" stroke-width="1.5" fill="rgba(251,191,36,.08)"/><path d="M10 14c.5-1 2-1.5 4-1.5s3.5.5 4 1.5" stroke="rgba(251,191,36,.35)" stroke-width=".8" fill="none"/><line x1="12" y1="12" x2="12" y2="17" stroke="rgba(251,191,36,.25)" stroke-width=".6"/><line x1="14" y1="11" x2="14" y2="18" stroke="rgba(251,191,36,.25)" stroke-width=".6"/><line x1="16" y1="12" x2="16" y2="17" stroke="rgba(251,191,36,.25)" stroke-width=".6"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">手相占い</div>
-      <div class="menu-desc">手のひらに刻まれた運命を読む</div>
-    </div>
-    <span class="menu-badge" style="background:rgba(52,211,153,.15);color:#34d399;border-color:rgba(52,211,153,.3)">NEW</span>
-    <span class="menu-arrow">→</span>
-  </a>
-
-  <a href="/sample" class="menu-card" style="animation:fadeSlideUp .6s ease-out .3s both;">
-    <div class="menu-icon sample"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3l5 7-5 15-5-15 5-7z" stroke="#d8b4fe" stroke-width="1.5" fill="rgba(216,180,254,.1)"/><path d="M9 10h10" stroke="#d8b4fe" stroke-width="1"/><path d="M11 10l3 15" stroke="rgba(216,180,254,.3)" stroke-width=".8"/><path d="M17 10l-3 15" stroke="rgba(216,180,254,.3)" stroke-width=".8"/></svg></div>
-    <div class="menu-text">
-      <div class="menu-title">サンプル鑑定を見る</div>
-      <div class="menu-desc">鑑定の雰囲気を体験</div>
-    </div>
-    <span class="menu-arrow">→</span>
-  </a>
-</div>
-
-{% if readings %}
-<div class="recent-header">✧ RECENT READINGS</div>
-<div class="recent-list">
-  {% for reading in readings %}
-  <a href="/reading/{{ reading.id }}" class="recent-card">
-    <span class="recent-card-icon">{% if reading.type == 'compatibility' %}◇{% else %}◑{% endif %}</span>
-    <div class="recent-card-info">
-      <div class="recent-card-name">{{ reading.theme }}</div>
-      <div class="recent-card-date">{{ reading.created_at.strftime('%Y.%m.%d') }}</div>
-    </div>
-  </a>
-  {% endfor %}
-</div>
-{% else %}
-<div class="recent-header">✧ RECENT READINGS</div>
-<div class="recent-empty">
-  <div class="recent-empty-icon">◑</div>
-  <div class="recent-empty-text">まだ鑑定履歴がありません<br>最初のリーディングを体験してみましょう</div>
-</div>
-{% endif %}
-
-<div class="footer"><div class="footer-text">✧ FORTUNE READING ✧ 2026</div></div>
-{% endblock %}
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfaff"><meta name="description" content="占いを、わたしの言葉に。星を手がかりに、自分と大切な人を知る星図リーディング。"><title>星図リーディング｜占いを、わたしの言葉に</title><link rel="stylesheet" href="/static/hoshizu/site.css"></head>
+<body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="星図リーディング トップ"><span class="brand-mark" aria-hidden="true">✧</span><span>星図リーディング</span></a><div class="nav-right"><nav class="nav-links" aria-label="メインナビゲーション"><a href="/about/">星図リーディングとは</a><a href="/methods/">占術と読み方</a><a href="/menu/">占いの入口</a><a href="/journal/">星図ノート</a></nav><a class="pill-button" href="/reading/new">無料で占う</a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">☰</button></div></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">SELF × RELATIONSHIP READING</span><h1 class="headline-art" aria-label="自分とあの人の気持ち"><svg viewBox="0 0 560 94" width="560" height="94" role="presentation" aria-hidden="true"><defs><linearGradient id="hero-reading-title-one-line-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="hero-reading-title-one-line-c"><text x="280" y="56" text-anchor="middle">自分とあの人の気持ち</text></clipPath></defs><g class="lettering-type" fill="url(#hero-reading-title-one-line-g)" font-family="var(--serif)" font-size="42" letter-spacing="2"><text x="280" y="56" text-anchor="middle">自分とあの人の気持ち</text></g><g clip-path="url(#hero-reading-title-one-line-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M18 78 Q 280 88 542 78"/><path d="M18 14v12m-6-6h12M542 14v12m-6-6h12"/></g></svg><span class="visually-hidden">自分とあの人の気持ち</span></h1><p class="hero-lead">占いと相談内容から、性格や相手の気持ちを言葉に。</p><div class="hero-actions"><a class="pill-button" href="/reading/new">自分の性質を読む</a><a class="pill-button ghost" href="/compatibility/new">あの人との関係を読む</a></div><p class="offer-note">期間限定無料 <span>通常 ¥500</span></p><p class="tiny-note">出生時刻と出生地は任意。まずは気になることから。</p></div><div class="hero-visual"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✷</span><img src="/static/hoshizu/reading.webp" alt="星図を広げて、星の言葉を読み解く人のイラスト" fetchpriority="high"><span class="visual-caption">星のことばを、あなたの毎日に。</span></div></div></section><nav class="star-shortcuts" aria-label="毎日の占い"><a href="/daily">今日の運勢</a><a href="/daily/compatibility">今日の相性</a><a href="/sample">鑑定サンプル</a><a href="#history">鑑定履歴</a></nav>
+<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">FIND YOUR QUESTION</span><h2 class="headline-art" aria-label="知りたいテーマ から選ぶ"><svg viewBox="0 0 359 134" width="359" height="134" role="presentation" aria-hidden="true"><defs><linearGradient id="art521810-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="art521810-c"><text x="180" y="44" text-anchor="middle">知りたいテーマ</text><text x="180" y="92" text-anchor="middle">から選ぶ</text></clipPath></defs><g class="lettering-type" fill="url(#art521810-g)" font-family="var(--serif)" font-size="38" letter-spacing="2.5"><text x="180" y="44" text-anchor="middle">知りたいテーマ</text><text x="180" y="92" text-anchor="middle">から選ぶ</text></g><g clip-path="url(#art521810-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/><circle cx="73" cy="18" r="1.8"/><circle cx="228" cy="12" r="1.5"/><circle cx="356" cy="36" r="1.8"/><circle cx="457" cy="9" r="1.5"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M23 10v14m-7-7h14"/><path d="M336 109v14m-7-7h14"/><path d="M22 127 Q 179.5 135 337 127"/></g></svg><span class="visually-hidden">知りたいテーマ から選ぶ</span></h2><p>自分、ふたり、顔相・手相。<br>気になるテーマから選べます。</p></div><div class="path-grid"><article class="path-card reveal"><div class="path-art"><img src="/static/hoshizu/reading.webp" alt="星図を読む人"></div><div class="card-kicker">01 · MYSELF</div><h3>自分の星図</h3><p>性格や得意なこと、恋愛や仕事で出やすい傾向を見つめます。</p><a class="section-link" href="/reading/new">自分のことを占う</a></article><article class="path-card reveal d1"><div class="path-art"><img src="/static/hoshizu/relationship.webp" alt="男女のペアで描いた友情と恋愛のイラスト"></div><div class="card-kicker">02 · RELATIONSHIP</div><h3>友情と恋愛の相性</h3><p>友情でも恋愛でも、惹かれ合うところやすれ違いが生まれる場面を整理します。</p><a class="section-link" href="/compatibility/new">あの人との関係を読む</a></article><article class="path-card reveal d2"><div class="path-art"><img src="/static/hoshizu/daily.webp" alt="月と砂時計、花のイラスト"></div><div class="card-kicker">03 · TODAY</div><h3>今の悩み・タイミング</h3><p>迷いやタイミングを、星やカードを手がかりに読み解きます。</p><a class="section-link" href="/reading/new">今の悩みを相談する</a></article><article class="path-card reveal"><div class="path-art"><img src="/static/hoshizu/reading.webp" alt="星図を読む人" loading="lazy"></div><div class="card-kicker">04 · FACE & PALM</div><h3>顔相・手相リーディング</h3><p>顔や手のひらの特徴から、自分らしさや今のテーマを見つめます。</p><a class="section-link" href="/face-reading">顔相を見る</a>　<a class="section-link" href="/palm-reading">手相を見る</a></article><article class="path-card reveal d1"><div class="path-art"><img src="/static/hoshizu/daily.webp" alt="星と月のイラスト" loading="lazy"></div><div class="card-kicker">05 · METHODS</div><h3>占術から選ぶ</h3><p>西洋占星術や四柱推命など、占いの違いを知って選べます。</p><a class="section-link" href="/methods/">使う占術を見る</a></article><article class="path-card reveal d2"><div class="path-art"><img src="/static/hoshizu/relationship.webp" alt="二人の関係を言葉にするイラスト" loading="lazy"></div><div class="card-kicker">06 · STAR MAP NOTES</div><h3>読みものから探す</h3><p>相手の気持ちや自分の傾向、ボイドタイムなどの読みもの。</p><a class="section-link" href="/journal/">星図ノートを読む</a></article></div></div></section>
+<section class="section soft"><div class="wrap intro-split"><div class="intro-art reveal"><img src="/static/hoshizu/relationship.webp" alt="男女の友情と恋愛、それぞれの気持ちを星の道がつなぐ"></div><div class="intro-copy reveal d1"><span class="eyebrow">MORE THAN A FORTUNE</span><h2 class="headline-art" aria-label="気持ちの輪郭を 言葉に"><svg viewBox="0 0 359 134" width="359" height="134" role="presentation" aria-hidden="true"><defs><linearGradient id="art301437-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="art301437-c"><text x="180" y="44" text-anchor="middle">気持ちの輪郭を</text><text x="180" y="92" text-anchor="middle">言葉に</text></clipPath></defs><g class="lettering-type" fill="url(#art301437-g)" font-family="var(--serif)" font-size="38" letter-spacing="2.5"><text x="180" y="44" text-anchor="middle">気持ちの輪郭を</text><text x="180" y="92" text-anchor="middle">言葉に</text></g><g clip-path="url(#art301437-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/><circle cx="73" cy="18" r="1.8"/><circle cx="228" cy="12" r="1.5"/><circle cx="356" cy="36" r="1.8"/><circle cx="457" cy="9" r="1.5"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M23 10v14m-7-7h14"/><path d="M336 109v14m-7-7h14"/><path d="M22 127 Q 179.5 135 337 127"/></g></svg><span class="visually-hidden">気持ちの輪郭を 言葉に</span></h2><p>同じ出来事でも、受け取り方は人によって違います。星の配置や生まれ持った傾向を手がかりに、相手と自分の違いをほどき、いま考えたいことを言葉にしていきます。</p><p>得意にしているのは、占いの見立てと実際の会話を照らし合わせ、複雑な気持ちや関係のズレを伝わる言葉に整理すること。占いの結果をそのまま答えにせず、自分の気持ちや関係を見つめる視点としてお届けします。</p><a class="section-link" href="/about/">星図リーディングについて</a></div></div></section>
+<section class="section"><div class="wrap method-preview"><div class="method-copy reveal"><span class="eyebrow">A LAYERED READING</span><h2 class="headline-art" aria-label="複数の視点を重ねる"><svg viewBox="0 0 441 86" width="441" height="86" role="presentation" aria-hidden="true"><defs><linearGradient id="art65221-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="art65221-c"><text x="220" y="44" text-anchor="middle">複数の視点を重ねる</text></clipPath></defs><g class="lettering-type" fill="url(#art65221-g)" font-family="var(--serif)" font-size="38" letter-spacing="2.5"><text x="220" y="44" text-anchor="middle">複数の視点を重ねる</text></g><g clip-path="url(#art65221-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/><circle cx="73" cy="18" r="1.8"/><circle cx="228" cy="12" r="1.5"/><circle cx="356" cy="36" r="1.8"/><circle cx="457" cy="9" r="1.5"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M23 10v14m-7-7h14"/><path d="M418 61v14m-7-7h14"/><path d="M22 79 Q 220.5 87 419 79"/></g></svg><span class="visually-hidden">複数の視点を重ねる</span></h2><p>西洋占星術や四柱推命など、生年月日から読む占術。タロットやボイドタイムなど、今の問いを見つめる視点。相談内容に合わせて重ね、共通点や違いを読みます。</p><div class="method-list"><span>西洋占星術</span><span>四柱推命</span><span>算命学</span><span>数秘術</span><span>九星気学</span><span>六星占術</span><span>天星術</span><span>タロット</span><span>ボイドタイム</span><span>MBTIなど</span></div><a class="section-link" href="/methods/">占術と読み方を見る</a></div><div class="method-illustration reveal d1"><img src="/static/hoshizu/daily.webp" alt="星と月がめぐる空のイラスト" loading="lazy"></div></div></section>
+<section class="section blush"><div class="wrap"><div class="section-head"><span class="eyebrow">THE STAR MAP NOTE</span><h2 class="headline-art" aria-label="星図ノート"><svg viewBox="0 0 300 86" width="300" height="86" role="presentation" aria-hidden="true"><defs><linearGradient id="art996524-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="art996524-c"><text x="150" y="44" text-anchor="middle">星図ノート</text></clipPath></defs><g class="lettering-type" fill="url(#art996524-g)" font-family="var(--serif)" font-size="38" letter-spacing="2.5"><text x="150" y="44" text-anchor="middle">星図ノート</text></g><g clip-path="url(#art996524-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/><circle cx="73" cy="18" r="1.8"/><circle cx="228" cy="12" r="1.5"/><circle cx="356" cy="36" r="1.8"/><circle cx="457" cy="9" r="1.5"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M23 10v14m-7-7h14"/><path d="M277 61v14m-7-7h14"/><path d="M22 79 Q 150.0 87 278 79"/></g></svg><span class="visually-hidden">星図ノート</span></h2><p>自分や人間関係を見つめる、小さな読みもの。</p></div><div class="note-grid"><a class="note-card reveal" href="/journal/#feelings"><div class="note-image"><img src="/static/hoshizu/relationship.webp" alt="気持ちを話し合う二人" loading="lazy"></div><div class="note-copy"><span class="eyebrow">RELATIONSHIP</span><h3>相手の気持ちを読み解く</h3><p>答えを決めつけず、行動や関係の流れを整理するヒント。</p></div></a><a class="note-card reveal d1" href="/journal/#self"><div class="note-image"><img src="/static/hoshizu/reading.webp" alt="星図を読み解く人" loading="lazy"></div><div class="note-copy"><span class="eyebrow">SELF</span><h3>自分を知る言葉</h3><p>強みや苦手を、良し悪しではなく傾向として見る。</p></div></a><a class="note-card reveal d2" href="/journal/#timing"><div class="note-image"><img src="/static/hoshizu/daily.webp" alt="月と砂時計のイラスト" loading="lazy"></div><div class="note-copy"><span class="eyebrow">TIMING</span><h3>ボイドタイムの過ごし方</h3><p>予定を怖がるためではなく、余白の目安として使う。</p></div></a></div><div style="text-align:center;margin-top:27px"><a class="section-link" href="/journal/">ノートをもっと読む</a></div></div></section>
+<section class="section"><div class="wrap daily-callout reveal"><div><span class="eyebrow">A GENTLE REMINDER</span><h3>星のリズムと暮らし</h3><p>気づきや問いを持ち帰って、自分らしい選択を考えるための手がかりです。</p></div><img src="/static/hoshizu/daily.webp" alt="雲間から顔をのぞかせる月と、眠る猫" loading="lazy"></div></section>
+<section class="cta-band"><div class="wrap"><span class="eyebrow">START WITH ONE QUESTION</span><h2 class="headline-art" aria-label="あなたの星図をひらく"><svg viewBox="0 0 482 86" width="482" height="86" role="presentation" aria-hidden="true"><defs><linearGradient id="art633645-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514566"/><stop offset=".52" stop-color="#a18ac9"/><stop offset="1" stop-color="#66577e"/></linearGradient><clipPath id="art633645-c"><text x="241" y="44" text-anchor="middle">あなたの星図をひらく</text></clipPath></defs><g class="lettering-type" fill="url(#art633645-g)" font-family="var(--serif)" font-size="38" letter-spacing="2.5"><text x="241" y="44" text-anchor="middle">あなたの星図をひらく</text></g><g clip-path="url(#art633645-c)" class="lettering-sparkles"><path d="M8 17v14m-7-7h14M96 4v10m-5-5h10M177 19v16m-8-8h16M249 3v13m-6.5-6.5h13M320 18v14m-7-7h14M405 4v14m-7-7h14M500 17v14m-7-7h14"/><path d="m52 27 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Zm134-22 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Zm112 42 2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2 2-4.5Z" fill="#fff" stroke="none"/><circle cx="73" cy="18" r="1.8"/><circle cx="228" cy="12" r="1.5"/><circle cx="356" cy="36" r="1.8"/><circle cx="457" cy="9" r="1.5"/></g><g class="lettering-orbit" fill="none" stroke="#b6a2d4" stroke-width="1.3" opacity=".78"><path d="M23 10v14m-7-7h14"/><path d="M459 61v14m-7-7h14"/><path d="M22 79 Q 241.0 87 460 79"/></g></svg><span class="visually-hidden">あなたの星図をひらく</span></h2><p>自分のことからでも、誰かとの関係からでも。</p><div class="hero-actions cta-actions"><a class="pill-button" href="/reading/new">自分のことを占う</a><a class="pill-button ghost" href="/compatibility/new">あの人との関係を読む</a></div></div></section>
+<section class="wrap star-history" id="history"><h2>鑑定履歴</h2>{% for reading in readings %}<a href="/reading/{{ reading.id }}"><time>{{ reading.created_at.strftime('%Y.%m.%d') }}</time>{{ reading.theme or '鑑定結果' }}</a>{% else %}<p>まだ鑑定履歴はありません</p>{% endfor %}</section></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="footer-brand" href="/">✧ 星図リーディング</a><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/about/">星図リーディングとは</a><a href="/methods/">占術と読み方</a><a href="/menu/">占いの入口</a><a href="/journal/">星図ノート</a></nav></div><div class="footer-bottom"><p>占いは、自分や相手を理解するためのひとつの視点です。</p><p>© 星図リーディング</p></div></div></footer>
+<script src="/static/hoshizu/site.js" defer></script></body></html>

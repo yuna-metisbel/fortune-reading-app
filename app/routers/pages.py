@@ -38,7 +38,7 @@ async def index(
         .order_by(Reading.created_at.desc())
     )
     readings = result.scalars().all()
-    return templates.TemplateResponse(_t(request, "index.html"), {"request": request, "readings": readings})
+    return templates.TemplateResponse("index.html", {"request": request, "readings": readings})
 
 
 @router.get("/sample", response_class=HTMLResponse)
@@ -86,3 +86,23 @@ async def compatibility_new(
 @router.get("/reading/generate/{reading_id}")
 async def reading_generate(request: Request, reading_id: int):
     return templates.TemplateResponse("reading_generate.html", {"request": request, "reading_id": reading_id})
+
+
+@router.get("/menu/", response_class=HTMLResponse)
+async def star_menu(request: Request):
+    return templates.TemplateResponse("star_menu.html", {"request": request})
+
+
+@router.get("/about/", response_class=HTMLResponse)
+async def star_about(request: Request):
+    return templates.TemplateResponse("star_about.html", {"request": request})
+
+
+@router.get("/methods/", response_class=HTMLResponse)
+async def star_methods(request: Request):
+    return templates.TemplateResponse("star_methods.html", {"request": request})
+
+
+@router.get("/journal/", response_class=HTMLResponse)
+async def star_journal(request: Request):
+    return templates.TemplateResponse("star_journal.html", {"request": request})
