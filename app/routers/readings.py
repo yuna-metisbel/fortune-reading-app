@@ -18,6 +18,7 @@ from app.database import async_session, get_db
 from app.deps import get_browser_user
 from app.models import Profile, Reading, User
 from app.services.claude_client import generate_message, stream_message
+from app.services.character_types import TYPES
 from app.services.image_generator import generate_reading_image
 from app.services.prompts import (
     SYSTEM_PROMPT_COMPATIBILITY,
@@ -202,6 +203,9 @@ _ARCHETYPES = {
 def _archetype(content: str) -> str:
     name = re.search(r"^\*\*(.+?)\*\*", content, re.M)
     title = name.group(1) if name else ""
+    for key, item in TYPES.items():
+        if item.name in title:
+            return key
     def score(key):
         return sum(8 * (word in title) + (word in content[:600])
                    for word in _ARCHETYPES[key][0].split())
@@ -216,7 +220,7 @@ async def _save_portrait(reading_id: int, content: str):
     variant = sha256(content.encode()).digest()
     accent = ("violet", "pearl pink", "periwinkle", "silver blue")[variant[0] % 4]
     motif = ("crescent", "lily", "butterfly", "prism")[variant[1] % 4]
-    description = f"{_ARCHETYPES[_archetype(content)][1]}, {accent} accents, small {motif} ornament"
+    description = f"{TYPES[_archetype(content)].prop}, {accent} accents, small {motif} ornament"
     url = await generate_reading_image(nickname="", portrait=description)
     if url:
         async with async_session() as session:
@@ -300,13 +304,16 @@ async def personal_stream(
         async with async_session() as save_db:
             r = await save_db.get(Reading, reading_id)
             r.content = content
+            if not body.theme:
+                r.type_badge = TYPES[_archetype(content)].name
             await save_db.commit()
 
         task = asyncio.create_task(_save_portrait(reading_id, content))
         _portrait_tasks.add(task)
         task.add_done_callback(_portrait_tasks.discard)
 
-        asyncio.create_task(_generate_type_badge(reading_id))
+        if body.theme:
+            asyncio.create_task(_generate_type_badge(reading_id))
         yield f"event: done\ndata: {reading_id}\n\n"
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")

@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
+from app.services.character_types import TYPES, GROUPS, sample_sections
 from app.deps import get_browser_user
 from app.models import Profile, Reading, User
 
@@ -42,8 +43,12 @@ async def index(
 
 
 @router.get("/sample", response_class=HTMLResponse)
-async def sample_page(request: Request):
-    return templates.TemplateResponse("sample.html", {"request": request})
+async def sample_page(request: Request, kind: str = "listener"):
+    key = kind if kind in TYPES else "listener"
+    return templates.TemplateResponse("sample.html", {
+        "request": request, "archetype": key, "catalog": TYPES, "groups": GROUPS,
+        "sections": sample_sections(key),
+    })
 
 
 @router.get("/reading/new", response_class=HTMLResponse)
