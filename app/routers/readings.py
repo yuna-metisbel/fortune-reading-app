@@ -721,6 +721,7 @@ async def reading_result(
             "request": request,
             "reading": reading,
             "sections": sections,
+            "is_character": not is_compat and bool(sections) and "性格の輪郭" in sections[0]["title"],
             "archetype": _archetype(reading.content or ""),
             "monthly_data": monthly_data,
             "is_compat": is_compat,

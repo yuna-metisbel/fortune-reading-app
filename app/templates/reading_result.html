@@ -90,7 +90,7 @@
 <!-- ===== DETAIL ===== -->
 {% if sections %}
 <div class="detail-section">
-  <div class="detail-header">✧ DETAILED READING ✧</div>
+  <div class="detail-header">{{ '性格を読み解く視点' if is_character else '詳しい鑑定結果' }}</div>
 
   {% if cognitive_profile %}
   <div class="cog-chart" style="margin:0 0 20px;padding:20px 18px;background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.15);border-radius:12px">
@@ -120,6 +120,9 @@
   </div>
   {% endif %}
 
+  {% if is_character %}
+    {% include "character_depth.html" %}
+  {% else %}
   <div class="detail-grid">
   {% for section in sections %}
   {% set theme = section.theme %}
@@ -156,6 +159,7 @@
   {% endfor %}
   </div>
 
+  {% endif %}
   {% if monthly_data %}
   <div class="yearly-section">
     <div class="yearly-header">
@@ -595,6 +599,7 @@ function saveFullReading(){
   // Open all sections first
   document.querySelectorAll('.reading-section').forEach(function(s){ s.classList.add('open'); });
   document.querySelectorAll('.read-more-body').forEach(function(b){ b.classList.add('open'); });
+  document.querySelectorAll('.depth-topic').forEach(el => el.open = true);
   // Wait for render, then capture
   setTimeout(function(){
     var el = document.querySelector('.detail-section');

@@ -12,7 +12,8 @@
       {% endif %}
     </svg>
     <span class="topic-name">{{ label }}</span>
-    <span class="topic-line">{{ part.key_points[0] if part.key_points else part.title }}</span>
+    {% set line = part.key_points[0] if part.key_points else part.title %}
+    <span class="topic-line">{{ line }}</span>
     <span class="topic-more">詳しく読む  ›</span>
   </a>
   {% endif %}

@@ -14,13 +14,7 @@
   </div>
 </div>
 <h2 class="detail-header">性格を読み解く7つの視点</h2>
-{% for section in sections %}
-<details class="sample-topic" id="topic-{{ loop.index0 }}" {% if loop.first %}open{% endif %}>
-  <summary>{{ section.title }}</summary>
-  <strong>{{ section.key_points[0] }}</strong>
-  <p>{{ section.body }}</p>
-</details>
-{% endfor %}
+{% include "character_depth.html" %}
 <div class="cta-section"><a href="/reading/new" class="cta-btn">✦ 自分の性格を占う</a>
 <a href="/compatibility/new" class="cta-back">ふたりの相性を占う</a></div>
 <section class="type-atlas" id="types">

@@ -140,3 +140,32 @@ select option,.select-input option,.profile-select option {background:white;colo
 .atlas-grid span {margin-top:4px;font:500 13px/1.6 var(--sans);color:#60536e;text-wrap:balance}
 .type-atlas .cta-btn {margin-top:30px}
 @media(min-width:640px){.atlas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.atlas-grid strong{font-size:14px}}
+
+/* Keep the four summaries aligned even when only one needs two lines. */
+.character-grid {grid-auto-rows:1fr;gap:10px}
+.character-tile {padding:14px 7px 12px;min-width:0;letter-spacing:normal}
+.topic-symbol {height:26px;width:26px;flex:none}
+.topic-name {font-size:18px;line-height:1.45;letter-spacing:.05em;margin:7px 0 5px}
+.topic-line {display:flex;flex-direction:column;justify-content:center;min-height:3.2em;line-height:1.6;width:100%;font-size:clamp(13px,3.6vw,15px);font-weight:500;margin-bottom:7px;letter-spacing:0;word-break:auto-phrase}
+.topic-line span {display:block;max-width:100%;text-wrap:balance;line-break:strict}
+.topic-more {font-size:12px;letter-spacing:.02em}
+.type-advice {padding:16px 14px 17px;margin:14px auto 6px}
+.type-advice strong {font-size:clamp(16px,4.5vw,20px);letter-spacing:0}
+.type-advice p {line-height:1.8;letter-spacing:0;text-wrap:balance;margin-top:6px;color:#60566c}
+.type-advice :is(p,strong) span {display:inline-block;max-width:100%;vertical-align:top}
+.type-directory-link {margin:6px auto 0}
+.depth-stack {display:grid;gap:10px;margin:14px 0 24px}
+.depth-topic {border-radius:16px;border:1px solid #e0d7ee;background:#fff;scroll-margin-top:12px;overflow:hidden}
+.depth-topic summary {list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;color:#4d3a68;font:600 17px/1.6 var(--serif);padding:15px 16px}
+.depth-topic summary::-webkit-details-marker {display:none}
+.depth-topic summary::after {content:'＋';margin-left:auto;color:#80659e;font:500 17px var(--sans)}
+.depth-topic[open] summary::after {content:'−'}
+.depth-number {font:600 13px 'DM Sans',sans-serif;color:#75558f}
+.depth-text {padding:0 17px 18px}
+.depth-text strong {display:block;background:#f6f2fc;border-left:3px solid #aa8cc9;padding:10px 12px;font-size:16px;line-height:1.65;color:#60467d;border-radius:0 9px 9px 0}
+.depth-text p,.depth-fact {text-align:left;font:500 15px/1.9 var(--sans);color:#493e57;letter-spacing:.012em;line-break:strict;word-break:auto-phrase;margin:11px 0 0}
+.depth-fact b {color:#885474;font-size:14px;margin-right:.7em}
+@media(max-width:350px){.character-grid{gap:6px}.character-tile{padding-inline:3px}.depth-topic summary{font-size:16px;gap:7px}}
+
+.topic-line i {display:inline-block;max-width:100%;font-style:normal;vertical-align:top}
+.detail-section .detail-header {letter-spacing:.08em;font:600 18px/1.6 var(--serif)}

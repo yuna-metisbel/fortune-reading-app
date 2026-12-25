@@ -1,0 +1,22 @@
+<div class="depth-stack">
+{% for section in sections %}
+<details class="depth-topic" id="topic-{{ loop.index0 }}" {% if loop.first %}open{% endif %}>
+  <summary>
+    <span class="depth-number">{{ '%02d'|format(loop.index) }}</span>
+    <span>{{ section.title }}</span>
+  </summary>
+  <div class="depth-text">
+    {% if section.key_points %}<strong>{{ section.key_points[0]|replace('｜','') }}</strong>{% endif %}
+    {% if reading is defined %}
+    {% for point in section.key_points[1:] %}
+      {% set bits = point.replace('**','').partition('：') %}
+      <div class="depth-fact">{% if bits[1] %}<b>{{ bits[0] }}</b>{{ bits[2] }}{% else %}{{ bits[0] }}{% endif %}</div>
+    {% endfor %}
+    {% endif %}
+    {% for para in section.detail_body.splitlines() if para.strip() %}
+    <p>{{ para|replace('**','')|replace('｜','') }}</p>
+    {% endfor %}
+  </div>
+</details>
+{% endfor %}
+</div>
