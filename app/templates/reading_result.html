@@ -73,6 +73,7 @@
     {% endif %}
   {% endif %}
 
+    {% if is_character %}<details class="result-actions" data-html2canvas-ignore><summary>結果の保存・シェア</summary>{% endif %}
     <button class="save-image-btn" onclick="savePoster()">✦ 占いの結果を保存する</button>
     <button class="share-link-btn" onclick="copyLink()">✧ LINK をコピー</button>
     <button class="share-card-btn" onclick="shareCard()">✦ SNSカードを保存</button>
@@ -80,6 +81,7 @@
     <button class="invite-btn" onclick="copyInviteLink()">✦ 相性を占ってもらう</button>
     {% endif %}
 
+    {% if is_character %}</details>{% endif %}
     <div class="scroll-prompt">
       <div class="scroll-prompt-text">SCROLL FOR DETAIL</div>
       <div class="scroll-prompt-arrow">▼</div>
@@ -491,7 +493,7 @@ function formatCompatTitle(el) {
 function formatPosterElements() {
   var isCompat = document.querySelector('.poster--compat');
   var title = document.querySelector('.poster-title');
-  if (title) {
+  if (title && !title.closest('.poster').querySelector('.character-grid')) {
     if (isCompat) {
       formatCompatTitle(title);
     } else {
