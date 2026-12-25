@@ -3,7 +3,14 @@
 <details class="depth-topic" id="topic-{{ loop.index0 }}" {% if loop.first %}open{% endif %}>
   <summary>
     <span class="depth-number">{{ '%02d'|format(loop.index) }}</span>
-    <span>{{ section.title }}</span>
+    <span>{{ section.title }}
+      {% for raw in section.detail_body.splitlines() %}
+        {% set hint = raw|trim %}
+        {% if hint.startswith('【') and hint.endswith('】') and hint|length < 38 %}
+        <span class="scene-hint">{{ hint[1:-1] }}</span>
+        {% endif %}
+      {% endfor %}
+    </span>
   </summary>
   <div class="depth-text">
     {% if section.key_points %}<strong>{{ section.key_points[0]|replace('｜','') }}</strong>{% endif %}
@@ -14,7 +21,12 @@
     {% endfor %}
     {% endif %}
     {% for para in section.detail_body.splitlines() if para.strip() %}
-    <p>{{ para|replace('**','')|replace('｜','') }}</p>
+    {% set line = para|replace('**','')|replace('｜','')|trim %}
+    {% if line.startswith('【') and line.endswith('】') and line|length < 38 %}
+    <h3 class="scene-title">{{ line[1:-1] }}</h3>
+    {% else %}
+    <p>{{ line }}</p>
+    {% endif %}
     {% endfor %}
   </div>
 </details>

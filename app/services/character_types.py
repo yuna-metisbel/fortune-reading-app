@@ -1,6 +1,8 @@
 """Shared catalogue for the sample, reading text and portrait selection."""
 from dataclasses import dataclass
 
+from .character_scenes import SCENES
+
 
 @dataclass(frozen=True)
 class Character:
@@ -155,8 +157,10 @@ def sample_sections(key):
     ]
 
     impression, switch, workplace, relationship = CONTEXTS[key]
-    for section, extra in zip(sections, [impression, switch, '', '', workplace, relationship, '']):
-        section['detail_body'] = section['body'] + ('\n\n' + extra if extra else '')
+    context = [impression, switch, '', '', workplace, relationship, '']
+    for i, section in enumerate(sections):
+        heading, *paragraphs = SCENES[key][i]
+        section['detail_body'] = '\n\n'.join(filter(None, [section['body'], context[i], f'【{heading}】', *paragraphs]))
         section['key_points'] = section['key_points'][:1]
     sections[-1]['key_points'].append(sections[-1]['body'])
     return sections

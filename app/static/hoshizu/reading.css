@@ -212,3 +212,11 @@ select option,.select-input option,.profile-select option {background:white;colo
   .character-tile {grid-template-columns:34px minmax(0,1fr) 10px;column-gap:7px;padding-inline:0}
   .topic-symbol {width:34px;height:34px;padding:6px}
 }
+.depth-text .scene-title {
+  margin:20px 0 8px;padding-left:10px;border-left:3px solid #aa88ce;
+  font:700 17px/1.55 var(--sans);color:#573973;letter-spacing:0;
+  text-wrap:balance;word-break:auto-phrase;
+}
+.scene-hint {display:block;margin-top:3px;color:#5b5169;font:500 15px/1.55 var(--sans);word-break:auto-phrase}
+.depth-topic[open] .scene-hint {display:none}
+.depth-topic summary::after {flex:none}
