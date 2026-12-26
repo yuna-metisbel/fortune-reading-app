@@ -1,0 +1,24 @@
+<details class="depth-topic natal" style="margin:16px 0 24px">
+  <summary><span>判定の根拠と5つの占術<span class="scene-hint">{{ natal.family }} × {{ natal.style }}</span></span></summary>
+  <div class="depth-text">
+    <strong>{{ natal.family }} × {{ natal.style }}</strong>
+    <p>星図独自の判定です。生年月日から「どこに目が向くか」と「どう動くか」を別々に集計し、各4通りの組み合わせで16タイプに分けます。</p>
+    {% for label, axis in [(natal.family, 2),(natal.style, 3)] %}
+    <div class="depth-fact"><b>{{ label }}に加点した要素</b>
+    {% for row in natal.votes if row[axis] %}{{ row[0] }}（{{ row[1] }}点）{% if not loop.last %}・{% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+    <p>日主・太陽・数秘は各2点、本命星・六星の星人は各1点、月支は行動に1点。同点ならこの順で優先します。タイプ判定は一律で誕生日の正午（日本標準時）を使い、下の個別鑑定では出生時刻を優先します。</p>
+    {% for title, items in natal.chart.items() %}
+      <h3 class="scene-title">{{ title }}</h3>
+      <dl style="display:grid;grid-template-columns:minmax(5em,31%) 1fr;gap:6px 12px;margin:10px 0;line-height:1.65;font-size:15px">
+        {% for name, value in items.items() %}
+        <dt style="color:#634781;font-weight:600">{{ name }}</dt><dd style="margin:0">{{ value }}</dd>
+        {% endfor %}
+      </dl>
+    {% endfor %}
+    {% if not natal.timed %}<p>時刻不明のため時柱・ASC・天体間の角度は省略し、日内で変わる星座や柱は候補を併記しています。</p>
+    {% elif 'ASC' not in natal.chart['西洋占星術'] %}<p>出生地の市を特定できなかったため、ASCは省略しています。</p>{% endif %}
+    <p style="font-size:14px">日本標準時・0時日替わり。四柱推命と九星気学は立春と節入りを基準に計算。五行は天干と地支の本気を各1として集計します。ASCは都市の代表座標による概算です。都市データは <a href="https://www.geonames.org/" rel="noopener">GeoNames</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）を使用しています。</p>
+  </div>
+</details>

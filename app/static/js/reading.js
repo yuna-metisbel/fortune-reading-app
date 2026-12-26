@@ -138,6 +138,11 @@ function initPersonalForm() {
 
     var bh = (form.birth_hour ? form.birth_hour.value.trim() : '');
     var bm = (form.birth_minute ? form.birth_minute.value.trim() : '');
+    if ((bh || bm) && (!/^\d{1,2}$/.test(bh) || !/^\d{1,2}$/.test(bm) || +bh > 23 || +bm > 59)) {
+      alert('出生時刻は時と分の両方を入力するか、両方とも空欄にしてください。');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '✦ 自分の性格を占う'; }
+      return;
+    }
     var birthTime = (bh && bm) ? bh.padStart(2, '0') + ':' + bm.padStart(2, '0') : null;
 
     var formData = {
@@ -161,7 +166,7 @@ function initPersonalForm() {
       });
 
       if (!resp.ok) {
-        alert('エラーが発生しました。もう一度お試しください。');
+        alert(resp.status === 422 ? '生年月日と出生時刻を確認してください。' : 'エラーが発生しました。もう一度お試しください。');
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '✦ 自分の性格を占う'; }
         return;
       }
@@ -340,6 +345,9 @@ function _fillFields(prefix, opt) {
     var tp = bt.split(':');
     setVal('birth_hour',   tp[0] || '');
     setVal('birth_minute', tp[1] || '');
+  } else {
+    setVal('birth_hour', '');
+    setVal('birth_minute', '');
   }
   setVal('birth_place', opt.dataset.birthPlace || '');
   setVal('gender',      opt.dataset.gender     || '');

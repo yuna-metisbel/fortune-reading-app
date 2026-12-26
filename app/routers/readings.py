@@ -1,7 +1,7 @@
 import asyncio
 import json as _json
 import re
-from datetime import date, time
+from datetime import date, time, datetime
 from pathlib import Path
 from typing import AsyncIterator
 
@@ -16,9 +16,10 @@ from sqlalchemy.orm import selectinload
 
 from app.database import async_session, get_db
 from app.deps import get_browser_user
-from app.models import Profile, Reading, User
+from app.models import JST, Profile, Reading, User
 from app.services.claude_client import generate_message, stream_message
 from app.services.character_types import TYPES
+from app.services.type_rule import VERSION, report, instructions, fixed_content
 from app.services.image_generator import generate_reading_image
 from app.services.prompts import (
     SYSTEM_PROMPT_COMPATIBILITY,
@@ -167,11 +168,13 @@ async def _get_or_create_profile(
     gender: str | None,
     blood_type: str | None,
 ) -> Profile:
-    birth_date = date.fromisoformat(_zen_to_han(birth_date_str))
-
-    birth_time: time | None = None
-    if birth_time_str:
-        birth_time = time.fromisoformat(_zen_to_han(birth_time_str))
+    try:
+        birth_date = date.fromisoformat(_zen_to_han(birth_date_str))
+        birth_time = time.fromisoformat(_zen_to_han(birth_time_str)) if birth_time_str else None
+        if birth_date.year < 1800 or birth_date > datetime.now(JST).date():
+            raise ValueError
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(status_code=422, detail="生年月日と出生時刻を確認してください")
 
     profile = Profile(
         user_id=user_id,
@@ -240,6 +243,37 @@ async def get_portrait(reading_id: int, db: AsyncSession = Depends(get_db),
     return JSONResponse({"url": url if "/portrait-" in url else ""}, headers={"Cache-Control": "no-store"})
 
 
+async def _reading_chunks(system, prompt, key):
+    # Keep the stream, saved title, badge, and portrait in sync even if the model renames it.
+    prefix = ""
+    pending = bool(key)
+    async for chunk in stream_message(system, prompt):
+        if pending:
+            prefix += chunk
+            if not re.search(r"(?m)^## 性格の輪郭[^\n]*\n\s*\*\*[^\n]+?\*\*", prefix):
+                continue
+            chunk = fixed_content(prefix, key)
+            pending = False
+        yield chunk
+    if pending:
+        yield fixed_content(prefix, key)
+
+
+async def _personal_input(profile, theme):
+    d = profile.birth_date
+    if not (theme or "").strip():
+        data = await asyncio.to_thread(report, d, profile.birth_time, profile.birth_place)
+        return data["key"], SYSTEM_PROMPT_CHARACTER, instructions(data)
+    rokusei, pillar, number = _compute_fortune_data(d.isoformat())
+    return None, SYSTEM_PROMPT_PERSONAL, build_personal_user_prompt(
+        nickname=profile.nickname, birth_date=d.isoformat(),
+        birth_time=profile.birth_time.isoformat() if profile.birth_time else None,
+        birth_place=profile.birth_place, gender=profile.gender,
+        blood_type=profile.blood_type, theme=theme, zodiac_sign=get_zodiac_sign(d.isoformat()),
+        rokusei_result=rokusei, shichusuimei_result=pillar, numerology_result=number,
+    )
+
+
 @router.post("/api/readings/personal/stream")
 async def personal_stream(
     body: PersonalReadingRequest,
@@ -257,22 +291,7 @@ async def personal_stream(
         blood_type=body.blood_type,
     )
 
-    rokusei_result, shichusuimei_result, numerology_result = _compute_fortune_data(body.birth_date)
-    zodiac_sign = get_zodiac_sign(body.birth_date)
-
-    user_prompt = build_personal_user_prompt(
-        nickname=body.nickname,
-        birth_date=body.birth_date,
-        birth_time=body.birth_time,
-        birth_place=body.birth_place,
-        gender=body.gender,
-        blood_type=body.blood_type,
-        theme=body.theme,
-        rokusei_result=rokusei_result,
-        shichusuimei_result=shichusuimei_result,
-        numerology_result=numerology_result,
-        zodiac_sign=zodiac_sign,
-    )
+    key, system_prompt, user_prompt = await _personal_input(profile, body.theme)
 
     reading = Reading(
         user_id=user.id,
@@ -290,7 +309,7 @@ async def personal_stream(
     async def event_stream() -> AsyncIterator[str]:
         chunks: list[str] = []
         try:
-            async for chunk in stream_message(SYSTEM_PROMPT_PERSONAL if body.theme else SYSTEM_PROMPT_CHARACTER, user_prompt):
+            async for chunk in _reading_chunks(system_prompt, user_prompt, key):
                 chunks.append(chunk)
                 yield f"data: {chunk.replace(chr(10), '⏎')}\n\n"
         except Exception as exc:
@@ -304,15 +323,15 @@ async def personal_stream(
         async with async_session() as save_db:
             r = await save_db.get(Reading, reading_id)
             r.content = content
-            if not body.theme:
-                r.type_badge = TYPES[_archetype(content)].name
+            if key:
+                r.type_badge = TYPES[key].name
             await save_db.commit()
 
         task = asyncio.create_task(_save_portrait(reading_id, content))
         _portrait_tasks.add(task)
         task.add_done_callback(_portrait_tasks.discard)
 
-        if body.theme:
+        if not key:
             asyncio.create_task(_generate_type_badge(reading_id))
         yield f"event: done\ndata: {reading_id}\n\n"
 
@@ -466,6 +485,9 @@ async def generate_paid_reading(
     if reading.payment_status != "paid":
         raise HTTPException(status_code=403, detail="Payment required")
 
+    key = None
+    if reading.type == "personal" and not body.get("birth_date"):
+        raise HTTPException(status_code=422, detail="生年月日を入力してください")
     if reading.type == "personal":
         profile = await _get_or_create_profile(
             db, user_id=user.id,
@@ -477,22 +499,8 @@ async def generate_paid_reading(
             blood_type=body.get("blood_type"),
         )
         reading.profile_id = profile.id
-        await db.commit()
 
-        rokusei, shichusuimei, numerology = _compute_fortune_data(body.get("birth_date", "2000-01-01"))
-        user_prompt = build_personal_user_prompt(
-            nickname=body.get("nickname", ""),
-            birth_date=body.get("birth_date", ""),
-            birth_time=body.get("birth_time"),
-            birth_place=body.get("birth_place"),
-            gender=body.get("gender"),
-            blood_type=body.get("blood_type"),
-            theme=body.get("theme", ""),
-            rokusei_result=rokusei,
-            shichusuimei_result=shichusuimei,
-            numerology_result=numerology,
-        )
-        system_prompt = SYSTEM_PROMPT_PERSONAL if body.get("theme") else SYSTEM_PROMPT_CHARACTER
+        key, system_prompt, user_prompt = await _personal_input(profile, body.get("theme"))
     else:
         profile1 = await _get_or_create_profile(
             db, user_id=user.id,
@@ -550,7 +558,7 @@ async def generate_paid_reading(
     async def event_stream() -> AsyncIterator[str]:
         chunks: list[str] = []
         try:
-            async for chunk in stream_message(system_prompt, user_prompt):
+            async for chunk in _reading_chunks(system_prompt, user_prompt, key):
                 chunks.append(chunk)
                 yield f"data: {chunk.replace(chr(10), '⏎')}\n\n"
         except Exception as exc:
@@ -562,6 +570,8 @@ async def generate_paid_reading(
         async with async_session() as save_db:
             r = await save_db.get(Reading, reading_id)
             r.content = content
+            if key:
+                r.type_badge = TYPES[key].name
             await save_db.commit()
         yield f"event: done\ndata: {reading_id}\n\n"
 
@@ -716,8 +726,13 @@ async def reading_result(
             theme = compat_themes[i] if i < len(compat_themes) else compat_themes[0]
             section["theme"] = theme
 
+    natal = None
+    if not is_compat and reading.profile and (reading.prompt_used or "").startswith(VERSION + "\n"):
+        natal = await asyncio.to_thread(report, reading.profile.birth_date,
+                                        reading.profile.birth_time, reading.profile.birth_place)
     return templates.TemplateResponse(
         "reading_result.html", {
+            "natal": natal,
             "request": request,
             "reading": reading,
             "sections": sections,

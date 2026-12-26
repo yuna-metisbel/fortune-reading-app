@@ -4,7 +4,7 @@
 
 {% block head %}
 <meta property="og:title" content="{{ reading.profile.nickname if reading.profile else 'あなた' }}の星図リーディング">
-<meta property="og:description" content="{% if sections %}{{ sections[0].key_points[0] if sections[0].key_points else '6つの占術を統合した実用型スピリチュアルリーディング' }}{% else %}6つの占術を統合した実用型スピリチュアルリーディング{% endif %}">
+<meta property="og:description" content="{% if sections %}{{ sections[0].key_points[0] if sections[0].key_points else '星図リーディング' }}{% else %}星図リーディング{% endif %}">
 {% if reading.image_url %}<meta property="og:image" content="{{ reading.image_url }}">{% endif %}
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -89,6 +89,7 @@
   </div>
 </div>
 
+{% if natal %}{% include "natal.html" %}{% endif %}
 <!-- ===== DETAIL ===== -->
 {% if sections %}
 <div class="detail-section">

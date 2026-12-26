@@ -6,7 +6,7 @@
 <div class="page-header" style="padding-top:32px;">
   <img class="reading-art" src="/static/hoshizu/reading.webp" alt="">
   <h1 class="page-title">わたしの性格鑑定</h1>
-  <p class="page-sub">生年月日から考え方や強み、恋愛・仕事の傾向を読み解きます</p>
+  <p class="page-sub">5つの占術で読み解くあなたの16タイプ</p>
   <div class="campaign-badge">✦ 通常¥500 → 期間限定 無料</div>
 </div>
 
@@ -50,7 +50,9 @@
       </div>
     </div>
 
+    <p style="font-size:15px;line-height:1.75;margin:10px 0 18px;color:#51396b">同じ生年月日なら、何度占っても基本タイプは同じです。西洋占星術・四柱推命・九星気学・数秘術・六星占術を使います。</p>
     <details class="optional-profile"><summary>出生時刻・出生地などを追加（任意）</summary>
+    <p style="font-size:15px;line-height:1.75;margin:12px 0">日本標準時で入力してください。時刻が分かれば時柱や天体の角度、対応する国内の市名も分かれば上昇星座（ASC）を読みます。不明なら空欄で進めます。</p>
     <div class="input-group">
       <label class="input-label" for="birth_hour">出生時刻 <span class="optional">任意</span></label>
       <div class="date-row" style="grid-template-columns: 1fr 1fr;">
@@ -61,7 +63,7 @@
 
     <div class="input-group">
       <label class="input-label" for="birth_place">出生地 <span class="optional">任意</span></label>
-      <input type="text" id="birth_place" name="birth_place" class="text-input" placeholder="東京都" autocomplete="off">
+      <input type="text" id="birth_place" name="birth_place" class="text-input" placeholder="例　北海道函館市" autocomplete="off">
     </div>
 
     <div class="input-group">
@@ -94,5 +96,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/js/reading.js?v=personality1"></script>
+<script src="/static/js/reading.js?v=natal1"></script>
 {% endblock %}
